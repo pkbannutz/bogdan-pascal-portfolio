@@ -4,7 +4,6 @@
   /* Watch complete pre-existing film files. Roles vary by project. */
   const filmData = {
     geodome: { title: 'GEODOMEX', sub: 'Hers by Day, His by Night / Commercial', poster: '/assets/filmmaker/geodome/t.jpg', src: 'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/geodome-main.mp4', href: '/filmmaker/work/geodome/' },
-    ffern: { title: 'FFERN', sub: 'Discover Summer 23 / Spec Ad', poster: '/assets/filmmaker/ffern/t.jpg', src: 'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/ffern.mp4', href: '/filmmaker/work/ffern/' },
     push: { title: 'SPEEDO', sub: 'Push. Repeat / Branded Content', poster: '/assets/filmmaker/push/t.jpg', src: 'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/speedo-push-repeat.mp4', href: '/filmmaker/work/push/' }
   };
   const film = document.getElementById('sd-film-video');
