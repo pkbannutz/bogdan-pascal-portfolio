@@ -21,7 +21,7 @@ if(cards.length&&'IntersectionObserver' in window){
   cards.forEach(function(c){io.observe(c)});
 }else{cards.forEach(function(c){c.classList.add('in')})}
 var touch=window.matchMedia('(hover:none)').matches;
-if(touch){cards.forEach(function(c){c.addEventListener('click',function(e){if(!c.classList.contains('tap')){e.preventDefault();cards.forEach(function(o){o.classList.remove('tap')});c.classList.add('tap')}})})}
+/* Native project links navigate on the first tap; scroll previews stay independent. */
 
 /* touch screens: the card nearest the middle of the screen reveals itself, no cursor needed */
 if(touch&&cards.length){
