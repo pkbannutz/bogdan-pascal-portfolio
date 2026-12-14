@@ -78,6 +78,7 @@ video:fullscreen{object-fit:contain!important}
 .side{display:grid;align-content:start;gap:10px}.side p{font-weight:700;line-height:1.3}.side p:nth-of-type(2){margin-top:12px}
 .shots,.imgs{display:grid;gap:clamp(6px,.8vw,12px)}.shots{grid-template-columns:repeat(3,minmax(0,1fr))}.imgs{grid-template-columns:repeat(5,minmax(0,1fr))}
 .shots video,.imgs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#ddd}
+@media(min-width:821px){.shut{display:none}}
 dialog{width:min(94vw,420px);height:min(92dvh,740px);max-width:none;max-height:none;padding:0;border:0;background:#fff;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#11130fd9}
 dialog button{flex:none;font:inherit;font-weight:700;min-height:48px;border:0;background:var(--lime);color:var(--ink);cursor:pointer}dialog iframe,dialog img{flex:1;min-height:0;width:100%;border:0;object-fit:contain}
@@ -98,12 +99,20 @@ html{scroll-snap-type:y proximity}
 .week .tiles b::after{left:50%;top:50%;transform:translate(-40%,-50%);border-width:4px;border-left-width:6px}
 .imgs a{display:block}
 @media(min-width:821px){
-.hero .reels{width:min(100%,calc(100svh - 130px));min-width:380px;justify-self:end}
+.hero{padding-bottom:clamp(20px,4svh,64px)}.hero h1{font-size:clamp(34px,min(5.2vw,8.4svh),68px)}.hero .txt{gap:clamp(14px,2.8svh,24px)}.hero .reels{width:min(100%,calc((100svh - 150px)*.94));min-width:380px;justify-self:end}
 .trial{grid-template:auto 1fr/minmax(0,1fr) minmax(0,2fr);column-gap:clamp(28px,4vw,64px)}
 .trial .show{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);grid-area:1/2/3/3;width:min(100%,calc((100svh - 90px)*1.5));justify-self:end;align-self:center}
 .trial .body{align-self:start}
 }
 @media(max-width:820px){
+header{height:64px;padding-block:0}.lang button{height:40px}
+.hero{display:flex;flex-direction:column;align-items:stretch;min-height:calc(100svh - 64px);gap:clamp(12px,2.4svh,28px);padding-block:clamp(4px,1svh,16px) clamp(14px,2.6svh,32px)}
+.hero .txt{gap:clamp(10px,1.8svh,22px)}.hero h1{font-size:clamp(27px,min(8.2vw,5svh),58px)}.hero .txt>p{font-size:clamp(14.5px,2.2svh,19px);line-height:1.42}.hero .btn{min-height:48px;padding-block:8px}
+.hero .reels{flex:1;min-height:220px;grid-template-rows:1fr 1fr}.hero .reels .reel{aspect-ratio:auto}.hero .reels .reel img{position:absolute;inset:0}
+/* On phones a playing video takes the whole top section, with a Close button under it. */
+.hero:has(.reels>video) .txt,.reels:has(>video) .reel{display:none}.reels:has(>video){display:block}
+.reels>video{height:calc(100svh - 150px);width:auto;max-width:100%;margin:auto}
+.shut{display:block;margin:8px auto 0;min-height:44px;padding:0 28px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-weight:700}
 .pack h2{font-size:clamp(28px,min(8vw,5.6svh),54px)}.pack .price{font-size:clamp(42px,min(11vw,7svh),76px)}
 .trial .body{display:contents}.trial .show{order:2}.trial ul{order:3}
 .trial .show{width:min(100%,41svh);grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 8px}.trial .side{display:contents}
@@ -113,7 +122,7 @@ html{scroll-snap-type:y proximity}
 .trial .imgs{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.trial .imgs a{grid-column:auto}.trial .imgs img{aspect-ratio:1}
 /* On phones a playing video takes all the room under the price, in its own shape. */
 .trial:has(.show>video) :is(ul,.side){display:none}.trial .show:has(>video){display:block}
-.trial .show>video{height:calc(100svh - 150px);min-height:0;width:auto;max-width:100%;aspect-ratio:9/16;margin:auto}
+.trial .show>video{height:calc(100svh - 260px);min-height:0;width:auto;max-width:100%;aspect-ratio:9/16;margin:auto}
 .monthly .eg{display:none}
 }
 @media(max-width:480px){
@@ -144,7 +153,7 @@ html{scroll-snap-type:y proximity}
 <a class="reel" href="https://www.instagram.com/bogdan.films/reel/De9m2cPsLh6/"><img src="/assets/filmmaker/packages/product.jpg" alt="A daisy reflected in the polished chrome wheel of a vintage car"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Product only video</span><span lang="ro">Video doar cu produsul</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
 </div></section>
 
-<section class="band pack first" id="packages"><div class="head"><h2><small><span lang="en">One shot</span><span lang="ro">Un singur cadru</span></small><span lang="en">1 one take shot<br>3 images</span><span lang="ro">1 cadru continuu<br>3 imagini</span></h2><p class="price"><span lang="en">€150</span><span lang="ro">150 €</span></p><p class="per"><span lang="en">One time, for one product</span><span lang="ro">O singură dată, pentru un produs</span></p></div>
+<section class="band pack first" id="packages"><div class="head"><h2><small><span lang="en">One shot</span><span lang="ro">Un singur cadru</span></small><span lang="en">A one take shot<br>3 images</span><span lang="ro">1 cadru continuu<br>3 imagini</span></h2><p class="price"><span lang="en">€150</span><span lang="ro">150 €</span></p><p class="per"><span lang="en">One time, for one product</span><span lang="ro">O singură dată, pentru un produs</span></p></div>
 <div class="body"><div><div class="tiles big" aria-hidden="true"><b></b><i></i><i></i><i></i></div></div>
 <ul><li><span lang="en">The one take shot is 10 seconds long, one continuous shot with no cuts. It shows only the product, with no model.</span><span lang="ro">Cadrul continuu are 10 secunde, fără nicio tăietură, și în el apare doar produsul, fără model.</span></li><li><span lang="en">3 images from the same setting as the shot, so everything matches when you post it.</span><span lang="ro">3 imagini din același decor, ca totul să se potrivească atunci când postezi.</span></li><li><span lang="en">One round of changes is included.</span><span lang="ro">Ai inclusă o rundă de modificări.</span></li><li><span lang="en">It's the simplest way to see what your product would look like.</span><span lang="ro">E cea mai simplă variantă să vezi cum ar arăta produsul tău.</span></li></ul></div></section>
 
@@ -201,12 +210,13 @@ function playHere(a){
   stopOther();
   const v=document.createElement('video');
   v.controls=v.autoplay=v.playsInline=true;v.poster=a.querySelector('img').src;
-  const back=()=>{v.remove();v.replaceChildren();v.load();a.hidden=false}; // load() on an empty player stops its download
+  const x=document.createElement('button');x.type='button';x.className='shut';x.append(...player.firstElementChild.cloneNode(true).childNodes);x.onclick=()=>back();
+  const back=()=>{x.remove();v.remove();v.replaceChildren();v.load();a.hidden=false}; // load() on an empty player stops its download
   stopOther=back;
   for(const u of a.dataset.video.split(' ')){const s=document.createElement('source');s.src=u;v.append(s)}
   v.lastChild.addEventListener('error',()=>{if(v.isConnected){back();openPlayer(a)}});
   v.addEventListener('ended',back);
-  a.hidden=true;a.after(v);v.focus();v.play().catch(()=>{});
+  a.hidden=true;a.after(v,x);v.focus();v.play().catch(()=>{});
 }
 function openPlayer(a){
   stopOther();
