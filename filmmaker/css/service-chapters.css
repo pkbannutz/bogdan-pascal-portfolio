@@ -1,0 +1,162 @@
+/* Viewport-aware service chapters. Loaded after each page's original stylesheet.
+   No fixed-height clipping or forced scroll snapping; long or expanded content can grow. */
+.svc,.fp,.post,.cg,.sd{
+  --chapter-pad:clamp(16px,3.5vh,32px);
+  --hero-pad:clamp(18px,4vh,42px);
+  --hero-title:clamp(46px,min(9.5vw,13.2vh),138px);
+  --hero-min: max(0px,calc(100vh - 156px));
+  --chapter-preview:clamp(160px,42vh,420px);
+}
+@supports(height:100svh){
+  .svc,.fp,.post,.cg,.sd{--hero-min:max(0px,calc(100svh - 156px))}
+}
+.svc .svc-hero,.fp .fp-hero,.post .post-hero,.cg .cg-hero,.sd .sd-hero{
+  min-height:var(--hero-min);
+  height:auto;
+  padding:var(--hero-pad) clamp(20px,4vw,56px);
+  gap:clamp(10px,2vh,20px);
+}
+.svc .svc-hero{margin-top:0}
+.svc .svc-hero h1,.post .post-hero h1,.cg .cg-hero h1,.sd .sd-hero h1{font-size:var(--hero-title);line-height:.86}
+.fp .fp-hero h1{font-size:clamp(42px,min(7.5vw,11vh),116px)}
+.svc .svc-hero-main,.sd .sd-hero-body,.post .post-hero-center{padding-block:0}
+.svc .svc-hero-bottom{margin-top:0}
+.sd .sd-hero h1{margin:10px 0}
+.svc .svc-hero .svc-subtitle,.post .post-hero-center p,.cg .cg-hero-bottom p,.sd .sd-hero-bottom p,.fp .fp-lead{
+  font-size:clamp(14px,min(1.6vw,2.4vh),20px);
+  line-height:1.35;
+  margin-top:clamp(8px,1.8vh,16px);
+}
+.sd .sd-hero-bottom p{margin-top:0}
+.fp .fp-hero-main{min-height:0;gap:clamp(14px,3vw,44px)}
+.fp .fp-actions{gap:12px;margin-top:clamp(10px,2vh,18px)}
+.fp .fp-hero-screen{max-height:clamp(100px,43vh,380px);width:100%;justify-self:center}
+.fp .fp-hero-bottom{padding-top:10px}
+.svc .svc-hero-bottom a,.fp .fp-button,.post .post-button,.post .post-ghost,.cg .cg-jump,.sd .sd-hero-action{padding:12px 15px}
+.svc .svc-meta-strip,.fp .fp-subnav,.post .post-subnav,.cg .cg-stripe,.sd .sd-section-nav{padding-block:10px}
+@media(min-width:901px){
+  /* Each main content section occupies its own comfortable screen-sized chapter.
+     The minimum rather than a fixed height allows details, players and text to expand. */
+  .svc .svc-section,.fp .fp-section,.post .post-section,.cg .cg-section,.sd .sd-section{
+    min-height:100vh;min-height:100svh;
+    display:flex;flex-direction:column;justify-content:center;
+    padding:var(--chapter-pad) 0;
+    scroll-margin-top:0;
+  }
+  .svc .svc-section-head,.fp .fp-section-head,.post .post-section-head,.cg .cg-section-top,.sd .sd-section-heading{
+    margin-bottom:clamp(12px,2.2vh,22px);padding-bottom:0;gap:20px;
+  }
+  .svc .svc-section-head h2,.fp .fp-section-head h2,.post .post-section-head h2,.cg .cg-section-top .cg-headline,.sd .sd-section-heading h2{
+    font-size:clamp(32px,min(5.5vw,7.6vh),78px);
+    line-height:.94;margin-top:8px;
+  }
+  .svc .svc-section-head>p,.fp .fp-section-head>p,.post .post-section-head>p,.cg .cg-section-lead,.sd .sd-section-heading>p{
+    font-size:clamp(13px,1.25vw,16px);line-height:1.45;margin-bottom:0
+  }
+  /* Keep short editorial interludes compact rather than giving them empty screens. */
+  .svc .svc-lede,.post .post-intro,.cg .cg-intro,.cg .cg-info,.post .post-delivery-divider{padding:var(--chapter-pad) 0}
+  .fp .fp-statement,.sd .sd-banner,.cg .cg-statement{margin-top:0;padding:clamp(22px,5vh,50px)}
+  .fp .fp-statement p,.sd .sd-banner p,.cg .cg-statement blockquote{font-size:clamp(35px,min(6vw,8.5vh),88px);margin-top:12px}
+  .post .post-intro h2,.post .post-delivery-divider h2,.cg .cg-intro h2,.cg .cg-info h2{font-size:clamp(32px,min(5vw,7.5vh),76px)}
+  .svc .svc-shooting-grid .svc-service-card,.svc .svc-post-grid .svc-service-card{min-height:clamp(190px,42vh,390px)}
+  .svc .svc-browser{min-height:0;grid-template-columns:minmax(0,1.45fr) minmax(260px,.75fr)}
+  .svc .svc-browser-image,.svc .svc-browser-image img{min-height:clamp(190px,39vh,380px)}
+  .svc .svc-browser-side{padding:16px;gap:8px}
+  .svc .svc-browser-buttons button{padding:9px 5px}
+  .svc .svc-rig{grid-template-columns:1fr 1fr}
+  .svc .svc-rig-copy{padding:clamp(16px,3vh,28px);gap:10px}
+  .svc .svc-rig-copy h3{font-size:clamp(30px,min(4vw,6vh),60px)}
+  .svc .svc-rig-images img{min-height:0;height:clamp(145px,29vh,275px);padding:10px}
+  .svc .svc-process article{min-height:clamp(130px,24vh,215px);padding:16px}
+  .svc #onset-kit .svc-kit-full-width{min-height:44px;padding-block:12px}
+  .fp .fp-lab{grid-template-columns:minmax(230px,.76fr) minmax(0,1.65fr)}
+  .fp .fp-mode{padding:10px 12px}
+  .fp .fp-lab-note,.fp .fp-lab-menu-top{padding:12px}
+  .fp .fp-monitor-stage{width:min(100%,calc(var(--chapter-preview) * 1000 / 540));margin-inline:auto}
+  .fp .fp-film-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .fp .fp-film-meta{padding-top:8px}
+  .fp .fp-film-meta h3{font-size:clamp(17px,1.8vw,25px)}
+  .fp .fp-cap-grid article{padding:16px}
+  .fp .fp-cap-grid svg{height:clamp(65px,12vh,120px);margin:8px 0}
+  .fp .fp-cap-grid p{margin-bottom:12px}
+  .post .ed-theatre{grid-template-columns:minmax(0,1.6fr) minmax(270px,.8fr)}
+  .post .ed-stage{border-right:1px solid var(--edge);border-bottom:0}
+  .post .ed-playlist{display:flex;padding:12px}
+  .post .ed-playlist-item{grid-template-columns:20px 52px minmax(0,1fr) 12px;padding:8px 5px;gap:7px}
+  .post .ed-screen,.post .ed-frame-main>img{width:min(100%,calc(var(--chapter-preview) * 16 / 9));margin-inline:auto}
+  .post .ed-stage-caption{padding-top:10px}
+  .post .ed-gallery{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .post .ed-card-media{aspect-ratio:16/9;max-height:24vh}
+  .post .ed-card-bottom{padding-block:6px}
+  .post .ed-card-bottom small{margin-bottom:4px}
+  .post .ed-frame-side,.post .dl-lab-controls{padding:18px}
+  .post .ed-frame-side h3,.post .dl-lab-controls h3{font-size:clamp(27px,min(3.5vw,5.2vh),48px);margin:12px 0}
+  .post .ed-frame-control{padding:9px 3px 4px}
+  .post .ed-frame-strip{max-width: min(100%, 760px);margin:8px auto 0}
+  .post .dl-stage-space{height:clamp(210px,45vh,430px);margin:8px 0;padding:12px}
+  .post .dl-crop{max-width:min(100%,calc((clamp(210px,45vh,430px) - 24px) * 16 / 9))}
+  .post .dl-crop[data-shape="vertical"]{max-width:calc((clamp(210px,45vh,430px) - 24px) * 9 / 16)}
+  .post .dl-crop[data-shape="square"]{max-width:calc(clamp(210px,45vh,430px) - 24px)}
+  .post .dl-crop[data-shape="portrait"]{max-width:calc((clamp(210px,45vh,430px) - 24px) * 4 / 5)}
+  .post .dl-ratios button{padding:9px}
+  .post .dl-phone video{height:clamp(150px,40vh,380px)}
+  .post .dl-real-master>video{max-height:42vh}
+  .post .dl-package article{min-height:clamp(190px,37vh,320px);padding:18px}
+  .post .dl-check-list summary{padding:13px 0}
+  .post .post-methods h3,.cg .cg-method h3{font-size:clamp(26px,min(3.5vw,5.5vh),52px);margin:20px 0 14px}
+  .cg .cg-workspace{grid-template-columns:minmax(0,1fr) minmax(225px,28%)}
+  .cg .cg-screen{border-right:1px solid var(--edge);border-bottom:0;padding:10px}
+  .cg .cg-screen-frame{width:min(100%,calc(var(--chapter-preview) * 16 / 9));margin-inline:auto;aspect-ratio:16/9}
+  .cg .cg-screen-details{padding:12px}
+  .cg .cg-projects{display:flex;margin-top:8px}
+  .cg .cg-project{min-height:0;padding:8px 7px;gap:6px}
+  .cg .cg-work-name{font-size:clamp(14px,1.35vw,19px)}
+  .cg .cg-screen .cg-sequence{margin-top:8px}
+  .cg .cg-screen .cg-filmstrip{max-width:680px;margin-inline:auto}
+  .cg .cg-screen .cg-shot{max-height:12vh}
+  .cg .cg-screen-top,.cg .cg-screen-foot{padding-block:5px}
+  .cg .cg-archive-card{aspect-ratio:16/9;max-height:28vh}
+  .cg .cg-methods{margin-top:12px}
+  .cg .cg-method{padding-block:16px}
+  .sd .sd-real-demo{min-height:0;grid-template-columns:minmax(250px,.83fr) minmax(0,1.17fr)}
+  .sd .sd-real-stack,.sd .sd-real-screen{padding:10px;display:flex}
+  .sd .sd-real-track{min-height:52px;grid-template-columns:20px minmax(0,.8fr) minmax(0,1fr) 10px;grid-template-rows:auto;gap:7px;padding:6px 8px}
+  .sd .sd-real-wave{grid-column:3;grid-row:1;height:24px;align-self:center}
+  .sd .sd-real-wave canvas{height:24px}
+  .sd .sd-real-led{grid-column:4;grid-row:1}
+  .sd .sd-real-intro{margin:8px 0}
+  .sd .sd-real-video-wrap{width:min(100%,calc(var(--chapter-preview) * 16 / 9));margin-inline:auto}
+  .sd .sd-real-controls{padding-block:7px}
+  .sd .sd-film-room{grid-template-columns:minmax(0,1.6fr) minmax(245px,.75fr)}
+  .sd .sd-film-screen video{width:min(100%,calc(var(--chapter-preview) * 16 / 9));margin-inline:auto;display:block}
+  .sd .sd-film-caption{padding-top:10px}
+  .sd .sd-quote{margin-top:10px;padding:12px 16px}
+  .sd .sd-craft-grid article{min-height:clamp(180px,33vh,285px);padding:16px}
+  .sd .sd-craft-mark{font-size:clamp(42px,8vh,80px);margin:10px 0 auto}
+  .fp .fp-outro,.sd .sd-cta,.post .post-cta,.cg .cg-cta,.svc .svc-cta{margin-top:var(--chapter-pad);padding:clamp(25px,5vh,55px)}
+  .fp .fp-outro h2,.sd .sd-cta h2,.post .post-cta h2,.cg .cg-cta h2,.svc .svc-cta h2{font-size:clamp(42px,min(8vw,11vh),110px);margin:15px 0}
+}
+@media(min-width:901px) and (max-width:1100px){
+  .svc .svc-browser-buttons{grid-template-columns:1fr;gap:0}
+  .svc .svc-post-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .svc .svc-post-grid .svc-service-card:last-child{grid-column:auto}
+  .sd .sd-craft-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media(max-width:900px){
+  /* Mobile uses normal document flow, keeping the controls and long text usable. */
+  .svc,.fp,.post,.cg,.sd{--hero-min:max(0px,calc(100vh - 138px));--hero-title:clamp(38px,min(12vw,10.5vh),94px);--hero-pad:clamp(14px,2.6vh,24px)}
+  @supports(height:100svh){.svc,.fp,.post,.cg,.sd{--hero-min:max(0px,calc(100svh - 138px))}}
+  .svc .svc-hero,.fp .fp-hero,.post .post-hero,.cg .cg-hero,.sd .sd-hero{padding-inline:clamp(16px,4vw,30px)}
+  .fp .fp-hero h1{font-size:clamp(35px,min(10vw,9vh),78px)}
+  .fp .fp-hero-screen{max-height:clamp(95px,23vh,220px)}
+  .fp .fp-hero-main{gap:12px}
+  .sd .sd-hero-bottom,.cg .cg-hero-bottom{gap:12px}
+  .svc .svc-section,.fp .fp-section,.post .post-section,.cg .cg-section,.sd .sd-section{padding-block:clamp(24px,5vh,42px)}
+  .svc .svc-section-head,.fp .fp-section-head,.post .post-section-head,.cg .cg-section-top,.sd .sd-section-heading{margin-bottom:16px;padding-bottom:0}
+  .svc .svc-section-head h2,.fp .fp-section-head h2,.post .post-section-head h2,.cg .cg-section-top .cg-headline,.sd .sd-section-heading h2{font-size:clamp(30px,8vw,58px)}
+}
+@media(max-height:540px) and (min-width:901px){
+  .svc,.fp,.post,.cg,.sd{--hero-pad:12px;--hero-title:clamp(36px,12vh,68px)}
+  .fp .fp-hero h1{font-size:clamp(34px,10vh,60px)}
+  .fp .fp-hero-screen{max-height:30vh}
+}
