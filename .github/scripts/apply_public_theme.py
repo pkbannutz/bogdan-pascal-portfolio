@@ -32,6 +32,9 @@ for page in pages:
     relative = page.relative_to(root).as_posix()
     if "location.replace(" in s and 'http-equiv="refresh"' in s:
         continue
+    # Standalone pages (such as the unlisted offer page) keep their own header.
+    if '<meta name="bp-standalone"' in s:
+        continue
     area = "landing" if relative == "index.html" else "athlete" if relative.startswith("athlete/") else "privacy" if relative.startswith("privacy/") else "service" if "/services/" in relative or "/equipment/" in relative else "film"
     s = re.sub(r'<html\b([^>]*)>', lambda m: '<html' + m[1] + ' data-site-area="' + area + '">', s, count=1, flags=re.I)
     s = re.sub(r'<script\b[^>]*src="/filmmaker/js/theme\.js[^"]*"[^>]*>\s*</script>', '', s, flags=re.I)
