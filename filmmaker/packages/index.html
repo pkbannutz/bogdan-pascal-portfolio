@@ -70,13 +70,17 @@ footer a{padding:10px 0}
 .total{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .show{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.86fr);gap:clamp(10px,1.4vw,20px)}
 .show .reel{aspect-ratio:auto;min-height:100%}.show .reel img{position:absolute;inset:0}.show .reel div{font-size:20px}.show .reel svg{width:72px;top:50%;left:50%;right:auto;transform:translate(-50%,-50%)}
+.show>video{display:block;width:100%;height:0;min-height:100%;object-fit:contain;background:#111}.show .reel[hidden]{display:none}
+/* While a small cover at the top plays, its video takes the large spot and the first cover moves to the side. */
+.reels>video{grid-area:1/1/3/2;display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111}.reels .reel[hidden]{display:none}
+.reels:has(>video) .reel:first-child{grid-area:1/2/2/3;aspect-ratio:auto}.reels:has(>video) .reel:first-child img{position:absolute;inset:0}.reels:has(>video) .reel div{font-size:15px}
 .side{display:grid;align-content:start;gap:10px}.side p{font-weight:700;line-height:1.3}.side p:nth-of-type(2){margin-top:12px}
 .shots,.imgs{display:grid;gap:clamp(6px,.8vw,12px)}.shots{grid-template-columns:repeat(3,minmax(0,1fr))}.imgs{grid-template-columns:repeat(5,minmax(0,1fr))}
 .shots video,.imgs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#ddd}
 dialog{width:min(94vw,420px);height:min(92dvh,740px);max-width:none;max-height:none;padding:0;border:0;background:#fff;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#11130fd9}
 dialog button{flex:none;font:inherit;font-weight:700;min-height:48px;border:0;background:var(--lime);color:var(--ink);cursor:pointer}dialog iframe{flex:1;width:100%;border:0}
-@media(max-width:820px){.hero,.pack,.two,.end,.show{grid-template-columns:minmax(0,1fr)}.show .reel{aspect-ratio:9/16;min-height:0}.side{margin-top:14px}.imgs{grid-template-columns:repeat(6,minmax(0,1fr))}.imgs img{grid-column:span 2}.imgs img:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:820px){.hero,.pack,.two,.end,.show{grid-template-columns:minmax(0,1fr)}.show .reel{aspect-ratio:9/16;min-height:0}.show>video{height:auto;min-height:0;aspect-ratio:9/16}.side{margin-top:14px}.imgs{grid-template-columns:repeat(6,minmax(0,1fr))}.imgs img{grid-column:span 2}.imgs img:nth-child(-n+2){grid-column:span 3}}
 @media(max-width:480px){.reel svg{width:36px;top:10px;right:10px}.reels .reel:not(:first-child) div{font-size:15px}.facts{grid-template-columns:minmax(0,1fr)}.reel div{padding:64px 12px 12px;font-size:16px}.btn{width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style></head><body>
@@ -89,7 +93,7 @@ dialog button{flex:none;font:inherit;font-weight:700;min-height:48px;border:0;ba
 <a class="btn" href="#packages"><span lang="en">See the packages</span><span lang="ro">Vezi pachetele</span></a></div>
 <div class="reels">
 <a class="reel" href="https://www.instagram.com/bogdan.films/reel/DSksckWjNJU/"><img src="/assets/filmmaker/packages/campaign.jpg" alt="A farmer in a straw hat walking through an olive grove"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Full AI campaign video</span><span lang="ro">Video de campanie făcut integral cu AI</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
-<a class="reel" href="https://www.instagram.com/bogdan.films/reel/DTxRY1AjFWm/"><img src="/assets/filmmaker/packages/model.jpg" alt="Close portrait of a model holding a dark leather product next to her face"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Video with a model</span><span lang="ro">Video cu model</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
+<a class="reel" data-video="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-main.mp4 https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/Zara%20Campaign%20video.MOV" href="https://www.instagram.com/bogdan.films/reel/DTxRY1AjFWm/"><img src="/assets/filmmaker/packages/model.jpg" alt="Close portrait of a model holding a dark leather product next to her face"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Video with a model</span><span lang="ro">Video cu model</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
 <a class="reel" href="https://www.instagram.com/bogdan.films/reel/De9m2cPsLh6/"><img src="/assets/filmmaker/packages/product.jpg" alt="A daisy reflected in the polished chrome wheel of a vintage car"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Product only video</span><span lang="ro">Video doar cu produsul</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
 </div></section>
 
@@ -101,8 +105,8 @@ dialog button{flex:none;font:inherit;font-weight:700;min-height:48px;border:0;ba
 <div class="body"><p class="total"><span lang="en">4 videos and 5 images</span><span lang="ro">4 video-uri și 5 imagini</span></p>
 <ul><li><span lang="en">A 15 to 30 second video where a model wears, holds or uses your product. The model is made with AI, so you don't need to organise a shoot.</span><span lang="ro">Un video de 15 până la 30 de secunde în care un model poartă, ține sau folosește produsul tău. Modelul e creat cu AI, deci nu trebuie să organizezi o ședință foto.</span></li><li><span lang="en">3 videos of 10 seconds, each one a single continuous shot.</span><span lang="ro">3 video-uri de 10 secunde, fiecare dintr-un singur cadru continuu.</span></li><li><span lang="en">5 images of the same product, ready to post.</span><span lang="ro">5 imagini cu același produs, gata de postat.</span></li><li><span lang="en">You see the first image within 3 days. If you don't like the direction, we stop there and you pay nothing.</span><span lang="ro">În maximum 3 zile vezi prima imagine. Dacă nu îți place direcția, ne oprim acolo și nu plătești nimic.</span></li><li><span lang="en">If you continue with the monthly plan, I take €150 off your first month.</span><span lang="ro">Dacă vrei să continui cu varianta lunară, îți scad 150 € din prima lună.</span></li></ul></div>
 <div class="show">
-<a class="reel" href="https://www.instagram.com/bogdan.films/reel/DTxRY1AjFWm/"><img src="/assets/filmmaker/packages/bag-cover.jpg" loading="lazy" alt="The model holding up the fringed leather bag"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">The full video with a model</span><span lang="ro">Video-ul complet, cu model</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
-<div class="side"><p><span lang="en">3 videos, one shot each</span><span lang="ro">3 video-uri, câte un singur cadru</span></p><div class="shots"><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-1.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-1.mp4" aria-label="The model holding the fringed leather bag against her shoulder"></video><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-2.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-2.mp4" aria-label="Close view of the leather fringe moving"></video><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-3.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-3.mp4" aria-label="The model sitting on a stool and playing with the fringe"></video></div><p><span lang="en">5 images</span><span lang="ro">5 imagini</span></p><div class="imgs"><img src="/assets/filmmaker/packages/bag-1.jpg" width="720" height="1280" loading="lazy" alt="Portrait of the model with the bag on her shoulder"><img src="/assets/filmmaker/packages/bag-2.jpg" width="720" height="1280" loading="lazy" alt="Close portrait of the model holding the bag strap"><img src="/assets/filmmaker/packages/bag-3.jpg" width="720" height="1280" loading="lazy" alt="Hand holding the leather fringe"><img src="/assets/filmmaker/packages/bag-4.jpg" width="720" height="1280" loading="lazy" alt="The fringed leather bag on a white background"><img src="/assets/filmmaker/packages/bag-5.jpg" width="720" height="1280" loading="lazy" alt="Close portrait of the model with the bag next to her face"></div></div>
+<a class="reel" data-video="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-main.mp4 https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/Zara%20Campaign%20video.MOV" href="https://www.instagram.com/bogdan.films/reel/DTxRY1AjFWm/"><img src="/assets/filmmaker/packages/bag-cover.jpg" loading="lazy" alt="The model holding up the fringed leather bag"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">The full video with a model</span><span lang="ro">Video-ul complet, cu model</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
+<div class="side"><p><span lang="en">3 videos, one shot each</span><span lang="ro">3 video-uri, câte un singur cadru</span></p><div class="shots"><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-1.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-1.mp4" aria-label="The model holding the fringed leather bag against her shoulder"></video><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-2.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-2.mp4" aria-label="Close view of the leather fringe moving"></video><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-3.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-3.mp4" aria-label="The model sitting on a stool and playing with the fringe"></video></div><p><span lang="en">5 images</span><span lang="ro">5 imagini</span></p><div class="imgs"><img src="/assets/filmmaker/packages/bag-4.jpg" width="720" height="1280" loading="lazy" alt="The fringed leather bag on a white background"><img src="/assets/filmmaker/packages/bag-1.jpg" width="720" height="1280" loading="lazy" alt="Portrait of the model with the bag on her shoulder"><img src="/assets/filmmaker/packages/bag-6.jpg" width="720" height="1280" loading="lazy" alt="Hand resting on the leather fringe"><img src="/assets/filmmaker/packages/bag-5.jpg" width="720" height="1280" loading="lazy" alt="Close portrait of the model with the bag next to her face"><img src="/assets/filmmaker/packages/bag-3.jpg" width="720" height="1280" loading="lazy" alt="Hand holding the leather fringe"></div></div>
 </div></section>
 
 <section class="band pack lime"><div class="head"><h2><span lang="en">Monthly package, new content every week</span><span lang="ro">Pachet lunar, conținut nou în fiecare săptămână</span></h2><p class="price"><span lang="en">€750<small>/ month</small></span><span lang="ro">750 €<small>/ lună</small></span></p><p class="per"><span lang="en">For the first 3 months, then €990 per month</span><span lang="ro">În primele 3 luni, apoi 990 € pe lună</span></p><p><span lang="en">This is the one I'd recommend if you post and sell online all year.</span><span lang="ro">Asta e varianta pe care ți-aș recomanda-o dacă postezi și vinzi online tot anul.</span></p></div>
@@ -142,11 +146,26 @@ const player=document.getElementById('player');
 for(const a of document.querySelectorAll('a[href*="/bogdan.films/reel/"]'))a.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey||!player.showModal)return;
   e.preventDefault();
+  if(a.dataset.video){playHere(a);return}
+  openPlayer(a);
+});
+/* A link with data-video plays that file in its own place. If no file can play, it falls back to the popup. */
+function playHere(a){
+  for(const o of document.querySelectorAll('video[controls]'))o.pause();
+  const v=document.createElement('video');
+  v.controls=v.autoplay=v.playsInline=true;
+  const back=()=>{v.remove();a.hidden=false};
+  for(const u of a.dataset.video.split(' ')){const s=document.createElement('source');s.src=u;v.append(s)}
+  v.lastChild.addEventListener('error',()=>{back();openPlayer(a)});
+  v.addEventListener('ended',back);
+  a.hidden=true;a.after(v);v.focus();v.play().catch(()=>{});
+}
+function openPlayer(a){
   const f=document.createElement('iframe');
   f.src='https://www.instagram.com/reel/'+a.pathname.split('/')[3]+'/embed/';
   f.title='Video';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;
   player.append(f);player.showModal();
-});
+}
 player.addEventListener('close',()=>player.querySelector('iframe')?.remove());
 player.addEventListener('click',e=>{if(e.target===player||e.target.closest('button'))player.close()});
 </script></body></html>
