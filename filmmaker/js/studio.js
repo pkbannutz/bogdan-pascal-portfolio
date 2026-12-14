@@ -5,7 +5,7 @@ function labelTheme() {
   themeToggle.textContent = light ? 'Dark' : 'Light';
   themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
 }
-if (themeToggle) {
+if (themeToggle && !window.bpSiteTheme) {
 labelTheme();
 themeToggle.addEventListener('click', () => {
   themeRoot.dataset.theme = themeRoot.dataset.theme === 'light' ? 'dark' : 'light';

@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}
     steps:
       - name: Checkout site
         uses: actions/checkout@v4
@@ -57,6 +57,12 @@ jobs:
           "$RUNNER_TEMP/equipment-images/bin/python" -m pip install --disable-pip-version-check --quiet Pillow
           "$RUNNER_TEMP/equipment-images/bin/python" .github/scripts/optimize_equipment_images.py _site
 
+      - name: Apply and verify shared public navigation theme and favicon
+        run: |
+          node --check assets/site-theme.js
+          python3 .github/scripts/apply_public_theme.py _site
+          cp _site/assets/favicon.svg _site/favicon.svg
+
       - name: Generate and validate sitemap
         run: python3 .github/scripts/generate_sitemap.py _site
 
@@ -71,6 +77,19 @@ jobs:
         with:
           path: _site
 
+      - name: Allow uploaded artifact metadata to become available
+        run: sleep 15
+
       - name: Deploy
         id: deployment
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+
+      - name: Allow artifact metadata retry
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+
+      - name: Retry deployment
+        id: deployment_retry
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4
