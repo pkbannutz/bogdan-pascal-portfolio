@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Product content packages | Bogdan Pascal</title>
+<title>Content packages | Bogdan Pascal</title>
 <!-- Standalone offer page. Unlisted: no site menu, no links to it, not in the sitemap. Edit this file directly. Each text has an English and a Romanian version. -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="bp-standalone" content="true">
-<meta name="description" content="Videos and images for your product, made from the photos you already have.">
-<meta property="og:title" content="Product content packages | Bogdan Pascal">
-<meta property="og:description" content="Videos and images for your product, made from the photos you already have.">
+<meta name="description" content="Videos and images for your brand, made from the photos you already have.">
+<meta property="og:title" content="Content packages | Bogdan Pascal">
+<meta property="og:description" content="Videos and images for your brand, made from the photos you already have.">
 <meta property="og:image" content="https://bogdanpascal.com/assets/filmmaker/packages/product.jpg">
 <meta name="theme-color" content="#f7f7ef">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
@@ -48,7 +48,6 @@ h3{font-size:21px;line-height:1.25;letter-spacing:-.01em}
 .head{display:grid;gap:18px}
 .price{font-size:clamp(68px,10vw,136px);line-height:.88;letter-spacing:-.045em;font-weight:700;white-space:nowrap}
 .price small{font-size:.26em;letter-spacing:-.02em;margin-left:.35em}
-.sum{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px 28px}.sum dt{font-size:17px}.sum dd{margin:2px 0 0;font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .per{font-size:19px;font-weight:700;line-height:1.35}
 .body{display:grid;gap:26px}
 ul{padding:0;list-style:none}li{padding:13px 0;border-top:1px solid color-mix(in srgb,currentColor 28%,transparent)}li:last-child{border-bottom:1px solid color-mix(in srgb,currentColor 28%,transparent)}
@@ -70,26 +69,74 @@ footer a{padding:10px 0}
 .total{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .show{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.86fr);gap:clamp(10px,1.4vw,20px)}
 .show .reel{aspect-ratio:auto;min-height:100%}.show .reel img{position:absolute;inset:0}.show .reel div{font-size:20px}.show .reel svg{width:72px;top:50%;left:50%;right:auto;transform:translate(-50%,-50%)}
-.show>video{display:block;width:100%;height:0;min-height:100%;object-fit:contain;background:#111}.show .reel[hidden]{display:none}
+.show>video{display:block;width:100%;height:0;min-height:100%;object-fit:cover}.show .reel[hidden]{display:none}
+/* A playing video fills its frame, so no bars show. Only full screen keeps the whole picture. */
+video:fullscreen{object-fit:contain!important}
 /* While a small cover at the top plays, its video takes the large spot and the first cover moves to the side. */
-.reels>video{grid-area:1/1/3/2;display:block;width:100%;aspect-ratio:9/16;object-fit:contain;background:#111}.reels .reel[hidden]{display:none}
+.reels>video{grid-area:1/1/3/2;display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.reels .reel[hidden]{display:none}
 .reels:has(>video) .reel:first-child{grid-area:1/2/2/3;aspect-ratio:auto}.reels:has(>video) .reel:first-child img{position:absolute;inset:0}.reels:has(>video) .reel div{font-size:15px}
 .side{display:grid;align-content:start;gap:10px}.side p{font-weight:700;line-height:1.3}.side p:nth-of-type(2){margin-top:12px}
 .shots,.imgs{display:grid;gap:clamp(6px,.8vw,12px)}.shots{grid-template-columns:repeat(3,minmax(0,1fr))}.imgs{grid-template-columns:repeat(5,minmax(0,1fr))}
 .shots video,.imgs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#ddd}
 dialog{width:min(94vw,420px);height:min(92dvh,740px);max-width:none;max-height:none;padding:0;border:0;background:#fff;overflow:hidden}
 dialog[open]{display:flex;flex-direction:column}dialog::backdrop{background:#11130fd9}
-dialog button{flex:none;font:inherit;font-weight:700;min-height:48px;border:0;background:var(--lime);color:var(--ink);cursor:pointer}dialog iframe{flex:1;width:100%;border:0}
-@media(max-width:820px){.hero,.pack,.two,.end,.show{grid-template-columns:minmax(0,1fr)}.show .reel{aspect-ratio:9/16;min-height:0}.show>video{height:auto;min-height:0;aspect-ratio:9/16}.side{margin-top:14px}.imgs{grid-template-columns:repeat(6,minmax(0,1fr))}.imgs img{grid-column:span 2}.imgs img:nth-child(-n+2){grid-column:span 3}}
+dialog button{flex:none;font:inherit;font-weight:700;min-height:48px;border:0;background:var(--lime);color:var(--ink);cursor:pointer}dialog iframe,dialog img{flex:1;min-height:0;width:100%;border:0;object-fit:contain}
+@media(max-width:820px){.hero,.pack,.two,.end,.show{grid-template-columns:minmax(0,1fr)}.show .reel{aspect-ratio:9/16;min-height:0}.show>video{height:auto;min-height:0;aspect-ratio:9/16}.side{margin-top:14px}}
 @media(max-width:480px){.reel svg{width:36px;top:10px;right:10px}.reels .reel:not(:first-child) div{font-size:15px}.facts{grid-template-columns:minmax(0,1fr)}.reel div{padding:64px 12px 12px;font-size:16px}.btn{width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Each package fits one screen: sizes follow the height of the window. Small phones just get a slightly longer section. */
+html{scroll-snap-type:y proximity}
+.pack{min-height:100svh;align-content:center;scroll-snap-align:start;padding-block:clamp(18px,4.5svh,80px);gap:clamp(16px,3svh,40px) clamp(28px,5vw,80px)}
+.pack h2{font-size:clamp(28px,min(4.3vw,7.2svh),60px)}.pack h2 small{display:block;width:fit-content;font-size:clamp(14px,2.4svh,18px);line-height:1.25;letter-spacing:0;padding:5px 10px;margin-bottom:clamp(8px,1.8svh,18px);background:var(--ink);color:var(--paper)}.dark h2 small{background:var(--lime);color:var(--ink)}
+.pack .price{font-size:clamp(44px,min(5.6vw,10svh),84px)}
+.pack .head{gap:clamp(8px,2svh,18px)}.pack .body{gap:clamp(12px,2.6svh,26px)}
+.pack .per{font-size:clamp(15px,2.5svh,19px)}
+.pack li,.pack .head>p:last-child:not(.per){font-size:clamp(14px,2.35svh,17px);line-height:1.45}
+.pack li{padding:clamp(6px,1.4svh,13px) 0}
+.total{font-size:clamp(19px,3.4svh,26px)}
+.weeks{grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.6vw,24px)}.week p{font-size:15px;margin-bottom:6px}
+.week .tiles{flex-wrap:nowrap;gap:3px}.week .tiles b,.week .tiles i{width:auto;flex:1 1 0;border-width:1.5px}.week .tiles b{flex-grow:1.2}
+.week .tiles b::after{left:50%;top:50%;transform:translate(-40%,-50%);border-width:4px;border-left-width:6px}
+.imgs a{display:block}
+@media(min-width:821px){
+.hero .reels{width:min(100%,calc(100svh - 130px));min-width:380px;justify-self:end}
+.trial{grid-template:auto 1fr/minmax(0,1fr) minmax(0,2fr);column-gap:clamp(28px,4vw,64px)}
+.trial .show{grid-template-columns:minmax(0,1fr) minmax(0,1.62fr);grid-area:1/2/3/3;width:min(100%,calc((100svh - 90px)*1.5));justify-self:end;align-self:center}
+.trial .body{align-self:start}
+}
+@media(max-width:820px){
+.pack h2{font-size:clamp(28px,min(8vw,5.6svh),54px)}.pack .price{font-size:clamp(42px,min(11vw,7svh),76px)}
+.trial .body{display:contents}.trial .show{order:2}.trial ul{order:3}
+.trial .show{width:min(100%,44svh);grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 8px}.trial .side{display:contents}
+.trial .show .reel,.trial .show>video{grid-area:1/1/3/2}.trial .show .reel{aspect-ratio:9/16}.trial .show .reel div{font-size:12.5px;line-height:1.2;padding:32px 8px 8px}.trial .show .reel small{font-size:12px;margin-top:2px}.trial .show .reel svg{width:44px}
+.trial .side p{font-size:13px}.trial .side p:nth-of-type(2){grid-column:1/-1;margin-top:4px}
+.trial .shots{gap:5px}.trial .shots video{height:100%;aspect-ratio:auto;min-height:0}
+.trial .imgs{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.trial .imgs a{grid-column:auto}.trial .imgs img{aspect-ratio:4/5}
+/* On phones a playing video takes all the room under the price, in its own shape. */
+.trial:has(.show>video) :is(ul,.side){display:none}.trial .show:has(>video){display:block}
+.trial .show>video{height:calc(100svh - 150px);min-height:0;width:auto;max-width:100%;aspect-ratio:9/16;margin:auto}
+.monthly .eg{display:none}
+}
+@media(max-width:480px){
+.trial .show{width:100%}
+.pack{padding-block:clamp(14px,2.6svh,48px);gap:clamp(10px,1.7svh,24px)}.pack .body{gap:clamp(8px,1.6svh,24px)}
+.trial{gap:clamp(6px,1.2svh,20px);padding-block:clamp(8px,1.6svh,40px)}
+.pack .head{grid-template-columns:auto minmax(0,1fr);gap:clamp(6px,1.2svh,14px) 14px;align-items:end}.pack .head>h2,.pack .head>p:last-child:not(.per){grid-column:1/-1}
+.pack .price{font-size:clamp(38px,min(11vw,6.6svh),50px)}.pack .per{font-size:14px;line-height:1.3}
+.pack li,.pack .head>p:last-child:not(.per){font-size:clamp(14px,2.05svh,17px);line-height:1.34}.pack li{padding:clamp(5px,.95svh,12px) 0}
+.monthly .eg{display:none}
+.film b,.film i{width:20px}.film b::after{left:7px;top:12px;border-width:5px;border-left-width:8px}.film b:first-child{width:58px}.film b:first-child::after{left:25px;top:11px;border-width:5px;border-left-width:9px}
+.week p{font-size:12px}.pack .key{font-size:13px;margin-top:6px}
+}
+@media(max-width:480px) and (max-height:699px){.monthly .weeks{display:none}}
+@media(max-height:480px){html{scroll-snap-type:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;scroll-snap-type:none}}
 </style></head><body>
 <header><div class="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 938" role="img" aria-label="Bogdan Pascal logo"><path fill="#11130f" fill-rule="evenodd" d="M371,472 364,469 253,533 325,575 332,582 336,590 336,606 332,614 322,623 169,711 169,840 381,718 399,705 416,688 430,668 440,647 447,621 448,583 444,561 433,533 417,509 398,490ZM1,194 1,365 8,384 21,399 139,468 251,404 248,401 113,324 112,258Z"/><path fill="#6b7064" fill-rule="evenodd" d="M1,0 1,106 4,117 12,131 22,141 322,314 332,323 337,336 336,347 332,355 322,364 28,533 21,538 8,553 1,572 1,937 88,887 100,876 108,863 112,849 112,614 371,465 393,451 406,440 417,428 433,404 444,376 448,354 447,316 438,285 430,269 420,254 394,228 381,219Z"/></svg>Bogdan Pascal</div>
 <div class="lang" role="group" aria-label="Language"><button id="l-en" type="button" aria-pressed="true" aria-label="English">EN</button><button id="l-ro" type="button" aria-pressed="false" aria-label="Română">RO</button></div></header>
 <main>
 <section class="band hero"><div class="txt">
-<h1><span lang="en">Videos and images for your product, made from the photos you already have</span><span lang="ro">Video-uri și imagini pentru produsul tău, din pozele pe care le ai deja</span></h1>
-<p><span lang="en">I'm a filmmaker with over 10 years in the film industry, and I now combine that experience with AI. You can start with one product and continue only if you like what comes out.</span><span lang="ro">Sunt filmmaker, lucrez de peste 10 ani în industria de film, iar acum combin experiența asta cu AI. Poți începe cu un singur produs și continui doar dacă îți place ce iese.</span></p>
+<h1><span lang="en">Videos and images for your brand, made from the photos you already have</span><span lang="ro">Video-uri și imagini pentru brandul tău, din pozele pe care le ai deja</span></h1>
+<p><span lang="en">I'm a filmmaker with over 10 years in the film industry, and I now combine that experience with AI. You can start with one package and continue only if you like what comes out.</span><span lang="ro">Sunt filmmaker, lucrez de peste 10 ani în industria de film, iar acum combin experiența asta cu AI. Poți începe cu un singur pachet și continui doar dacă îți place ce iese.</span></p>
 <a class="btn" href="#packages"><span lang="en">See the packages</span><span lang="ro">Vezi pachetele</span></a></div>
 <div class="reels">
 <a class="reel" data-video="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-campaign-main.mp4 https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/Aura-Oliva%20Ad%204%20VO%20%2B%20End%20Caption-small.mp4" href="https://www.instagram.com/bogdan.films/reel/DSksckWjNJU/"><img src="/assets/filmmaker/packages/campaign.jpg" alt="A farmer in a straw hat walking through an olive grove"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Full AI campaign video</span><span lang="ro">Video de campanie făcut integral cu AI</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
@@ -97,26 +144,25 @@ dialog button{flex:none;font:inherit;font-weight:700;min-height:48px;border:0;ba
 <a class="reel" href="https://www.instagram.com/bogdan.films/reel/De9m2cPsLh6/"><img src="/assets/filmmaker/packages/product.jpg" alt="A daisy reflected in the polished chrome wheel of a vintage car"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Product only video</span><span lang="ro">Video doar cu produsul</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
 </div></section>
 
-<section class="band pack first" id="packages"><div class="head"><h2><span lang="en">One shot</span><span lang="ro">Un singur cadru</span></h2><p class="price"><span lang="en">€150</span><span lang="ro">150 €</span></p><p class="per"><span lang="en">One time, for one product</span><span lang="ro">O singură dată, pentru un produs</span></p></div>
-<div class="body"><div><div class="tiles big" aria-hidden="true"><b></b><i></i><i></i><i></i></div><p class="key"><span lang="en">1 product only video and 3 images</span><span lang="ro">1 video doar cu produsul și 3 imagini</span></p></div>
+<section class="band pack first" id="packages"><div class="head"><h2><small><span lang="en">One shot</span><span lang="ro">Un singur cadru</span></small><span lang="en">1 product video and 3 images</span><span lang="ro">1 video cu produsul și 3 imagini</span></h2><p class="price"><span lang="en">€150</span><span lang="ro">150 €</span></p><p class="per"><span lang="en">One time, for one product</span><span lang="ro">O singură dată, pentru un produs</span></p></div>
+<div class="body"><div><div class="tiles big" aria-hidden="true"><b></b><i></i><i></i><i></i></div></div>
 <ul><li><span lang="en">A 10 second video made as one continuous shot, showing only the product, with no model.</span><span lang="ro">Un video de 10 secunde, făcut dintr-un singur cadru, în care apare doar produsul, fără model.</span></li><li><span lang="en">3 images from the same setting as the video, so everything matches when you post it.</span><span lang="ro">3 imagini din același decor ca în video, ca totul să se potrivească atunci când postezi.</span></li><li><span lang="en">One round of changes is included.</span><span lang="ro">Ai inclusă o rundă de modificări.</span></li><li><span lang="en">It's the simplest way to see what your product would look like.</span><span lang="ro">E cea mai simplă variantă să vezi cum ar arăta produsul tău.</span></li></ul></div></section>
 
-<section class="band pack first"><div class="head"><h2><span lang="en">The trial</span><span lang="ro">Proba</span></h2><p class="price"><span lang="en">€450</span><span lang="ro">450 €</span></p><p class="per"><span lang="en">One time, for one product</span><span lang="ro">O singură dată, pentru un produs</span></p></div>
-<div class="body"><p class="total"><span lang="en">4 videos and 5 images</span><span lang="ro">4 video-uri și 5 imagini</span></p>
-<ul><li><span lang="en">A 15 to 30 second video where a model wears, holds or uses your product. The model is made with AI, so you don't need to organise a shoot.</span><span lang="ro">Un video de 15 până la 30 de secunde în care un model poartă, ține sau folosește produsul tău. Modelul e creat cu AI, deci nu trebuie să organizezi o ședință foto.</span></li><li><span lang="en">3 videos of 10 seconds, each one a single continuous shot.</span><span lang="ro">3 video-uri de 10 secunde, fiecare dintr-un singur cadru continuu.</span></li><li><span lang="en">5 images of the same product, ready to post.</span><span lang="ro">5 imagini cu același produs, gata de postat.</span></li><li><span lang="en">You see the first image within 3 days. If you don't like the direction, we stop there and you pay nothing.</span><span lang="ro">În maximum 3 zile vezi prima imagine. Dacă nu îți place direcția, ne oprim acolo și nu plătești nimic.</span></li><li><span lang="en">If you continue with the monthly plan, I take €150 off your first month.</span><span lang="ro">Dacă vrei să continui cu varianta lunară, îți scad 150 € din prima lună.</span></li></ul></div>
+<section class="band pack first trial"><div class="head"><h2><small><span lang="en">The trial</span><span lang="ro">Proba</span></small><span lang="en">4 videos and 5 images</span><span lang="ro">4 video-uri și 5 imagini</span></h2><p class="price"><span lang="en">€450</span><span lang="ro">450 €</span></p><p class="per"><span lang="en">One time, for one product</span><span lang="ro">O singură dată, pentru un produs</span></p></div>
+<div class="body"><ul><li><span lang="en">A 15 to 30 second video with a model made with AI, who wears, holds or uses your product.</span><span lang="ro">Un video de 15 până la 30 de secunde cu un model creat cu AI, care poartă, ține sau folosește produsul tău.</span></li><li><span lang="en">You see the first image within 3 days. If you don't like the direction, we stop there and you pay nothing.</span><span lang="ro">În maximum 3 zile vezi prima imagine. Dacă nu îți place direcția, ne oprim acolo și nu plătești nimic.</span></li><li><span lang="en">If you continue with the monthly plan, I take €150 off your first month.</span><span lang="ro">Dacă vrei să continui cu varianta lunară, îți scad 150 € din prima lună.</span></li></ul></div>
 <div class="show">
 <a class="reel" data-video="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-main.mp4 https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/Zara%20Campaign%20video.MOV" href="https://www.instagram.com/bogdan.films/reel/DTxRY1AjFWm/"><img src="/assets/filmmaker/packages/bag-cover.jpg" loading="lazy" alt="The model holding up the fringed leather bag"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">The full video with a model</span><span lang="ro">Video-ul complet, cu model</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
-<div class="side"><p><span lang="en">3 videos, one shot each</span><span lang="ro">3 video-uri, câte un singur cadru</span></p><div class="shots"><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-1.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-1.mp4" aria-label="The model holding the fringed leather bag against her shoulder"></video><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-2.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-2.mp4" aria-label="Close view of the leather fringe moving"></video><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-3.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-3.mp4" aria-label="The model sitting on a stool and playing with the fringe"></video></div><p><span lang="en">5 images</span><span lang="ro">5 imagini</span></p><div class="imgs"><img src="/assets/filmmaker/packages/bag-4.jpg" width="720" height="1280" loading="lazy" alt="The fringed leather bag on a white background"><img src="/assets/filmmaker/packages/bag-1.jpg" width="720" height="1280" loading="lazy" alt="Portrait of the model with the bag on her shoulder"><img src="/assets/filmmaker/packages/bag-6.jpg" width="720" height="1280" loading="lazy" alt="Hand resting on the leather fringe"><img src="/assets/filmmaker/packages/bag-5.jpg" width="720" height="1280" loading="lazy" alt="Close portrait of the model with the bag next to her face"><img src="/assets/filmmaker/packages/bag-3.jpg" width="720" height="1280" loading="lazy" alt="Hand holding the leather fringe"></div></div>
+<div class="side"><p><span lang="en">3 videos of 10 seconds, one shot each</span><span lang="ro">3 video-uri de 10 secunde, dintr-un singur cadru</span></p><div class="shots"><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-1.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-1.mp4" aria-label="The model holding the fringed leather bag against her shoulder"></video><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-2.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-2.mp4" aria-label="Close view of the leather fringe moving"></video><video muted loop playsinline preload="none" poster="/assets/filmmaker/packages/bag-shot-3.jpg" src="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-shot-3.mp4" aria-label="The model sitting on a stool and playing with the fringe"></video></div><p><span lang="en">5 images, ready to post</span><span lang="ro">5 imagini gata de postat</span></p><div class="imgs"><a href="/assets/filmmaker/packages/bag-4.jpg"><img src="/assets/filmmaker/packages/bag-4.jpg" width="720" height="1280" loading="lazy" alt="The fringed leather bag on a white background"></a><a href="/assets/filmmaker/packages/bag-1.jpg"><img src="/assets/filmmaker/packages/bag-1.jpg" width="720" height="1280" loading="lazy" alt="Portrait of the model with the bag on her shoulder"></a><a href="/assets/filmmaker/packages/bag-6.jpg"><img src="/assets/filmmaker/packages/bag-6.jpg" width="720" height="1280" loading="lazy" alt="Hand resting on the leather fringe"></a><a href="/assets/filmmaker/packages/bag-5.jpg"><img src="/assets/filmmaker/packages/bag-5.jpg" width="720" height="1280" loading="lazy" alt="Close portrait of the model with the bag next to her face"></a><a href="/assets/filmmaker/packages/bag-3.jpg"><img src="/assets/filmmaker/packages/bag-3.jpg" width="720" height="1280" loading="lazy" alt="Hand holding the leather fringe"></a></div></div>
 </div></section>
 
-<section class="band pack lime"><div class="head"><h2><span lang="en">Monthly package, new content every week</span><span lang="ro">Pachet lunar, conținut nou în fiecare săptămână</span></h2><p class="price"><span lang="en">€750<small>/ month</small></span><span lang="ro">750 €<small>/ lună</small></span></p><p class="per"><span lang="en">For the first 3 months, then €990 per month</span><span lang="ro">În primele 3 luni, apoi 990 € pe lună</span></p><p><span lang="en">This is the one I'd recommend if you post and sell online all year.</span><span lang="ro">Asta e varianta pe care ți-aș recomanda-o dacă postezi și vinzi online tot anul.</span></p></div>
-<div class="body"><dl class="sum"><div><dt><span lang="en">Every week</span><span lang="ro">În fiecare săptămână</span></dt><dd><span lang="en">1 video and 5 images</span><span lang="ro">1 video și 5 imagini</span></dd></div><div><dt><span lang="en">Every month</span><span lang="ro">În fiecare lună</span></dt><dd><span lang="en">4 videos and 20 images</span><span lang="ro">4 video-uri și 20 de imagini</span></dd></div></dl>
+<section class="band pack lime monthly"><div class="head"><h2><small><span lang="en">Monthly package</span><span lang="ro">Pachet lunar</span></small><span lang="en">1 video and 5 images every week</span><span lang="ro">1 video și 5 imagini în fiecare săptămână</span></h2><p class="price"><span lang="en">€750<small>/ month</small></span><span lang="ro">750 €<small>/ lună</small></span></p><p class="per"><span lang="en">For the first 3 months, then €990 per month</span><span lang="ro">În primele 3 luni, apoi 990 € pe lună</span></p><p><span lang="en">This is the one I'd recommend if you post and sell online all year.</span><span lang="ro">Asta e varianta pe care ți-aș recomanda-o dacă postezi și vinzi online tot anul.</span></p></div>
+<div class="body"><p class="total"><span lang="en">4 videos and 20 images in total every month</span><span lang="ro">În total, 4 video-uri și 20 de imagini pe lună</span></p>
 <div><div class="weeks"><div class="week"><p><span lang="en">Week 1</span><span lang="ro">Săptămâna 1</span></p><div class="tiles " aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i></div></div><div class="week"><p><span lang="en">Week 2</span><span lang="ro">Săptămâna 2</span></p><div class="tiles " aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i></div></div><div class="week"><p><span lang="en">Week 3</span><span lang="ro">Săptămâna 3</span></p><div class="tiles " aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i></div></div><div class="week"><p><span lang="en">Week 4</span><span lang="ro">Săptămâna 4</span></p><div class="tiles " aria-hidden="true"><b></b><i></i><i></i><i></i><i></i><i></i></div></div></div><p class="key"><span lang="en">A different product every week</span><span lang="ro">Alt produs în fiecare săptămână</span></p></div>
-<ul><li><span lang="en">The videos are 10 to 20 seconds long and show only the product, like in a studio: the light, the material and the details, with no model.</span><span lang="ro">Video-urile au între 10 și 20 de secunde și arată doar produsul, ca la studio: lumina, materialul și detaliile, fără model.</span></li><li><span lang="en">At the start of the month we choose the products together, based on what you want to sell and what's coming up: launches, holidays, sales.</span><span lang="ro">La începutul lunii alegem împreună produsele, în funcție de ce vrei să vinzi și de ce urmează: lansări, sărbători, reduceri.</span></li><li><span lang="en">You can use everything in paid ads while we work together, at no extra cost.</span><span lang="ro">Poți folosi materialele și în reclame plătite cât timp lucrăm împreună, fără cost în plus.</span></li><li><span lang="en">There's no yearly contract. You can stop from one month to the next.</span><span lang="ro">Nu ai contract pe un an, te poți opri de la o lună la alta.</span></li><li><span lang="en">If you want a video with a model one month, I can add it separately.</span><span lang="ro">Dacă într-o lună vrei și un video cu model, îl pot adăuga separat.</span></li></ul>
-<a href="https://www.instagram.com/bogdan.films/reel/De9m2cPsLh6/"><span lang="en">Watch a product only example</span><span lang="ro">Vezi un exemplu doar cu produsul</span></a></div></section>
+<ul><li><span lang="en">The videos are 10 to 20 seconds long and show only the product, like in a studio, with no model.</span><span lang="ro">Video-urile au între 10 și 20 de secunde și arată doar produsul, ca la studio, fără model.</span></li><li><span lang="en">At the start of the month we choose the products together, based on what's coming up: launches, holidays, sales.</span><span lang="ro">La începutul lunii alegem împreună produsele, în funcție de ce urmează: lansări, sărbători, reduceri.</span></li><li><span lang="en">You can use everything in paid ads while we work together, at no extra cost.</span><span lang="ro">Poți folosi materialele și în reclame plătite cât timp lucrăm împreună, fără cost în plus.</span></li><li><span lang="en">There's no yearly contract. You can stop from one month to the next.</span><span lang="ro">Nu ai contract pe un an, te poți opri de la o lună la alta.</span></li><li><span lang="en">If you want a video with a model one month, I can add it separately.</span><span lang="ro">Dacă într-o lună vrei și un video cu model, îl pot adăuga separat.</span></li></ul>
+<a class="eg" href="https://www.instagram.com/bogdan.films/reel/De9m2cPsLh6/"><span lang="en">Watch a product only example</span><span lang="ro">Vezi un exemplu doar cu produsul</span></a></div></section>
 
-<section class="band pack dark"><div class="head"><h2><span lang="en">A real shoot, finished with AI</span><span lang="ro">Filmare reală, combinată cu AI</span></h2><p class="price"><span lang="en">€1,450</span><span lang="ro">1.450 €</span></p><p class="per"><span lang="en">Half a day of filming in Brașov, up to 3 products</span><span lang="ro">O jumătate de zi de filmare în Brașov, până la 3 produse</span></p></div>
-<div class="body"><div><div class="tiles film" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="key"><span lang="en">1 main film, 4 short versions and up to 15 images</span><span lang="ro">1 film principal, 4 variante scurte și până la 15 imagini</span></p></div>
+<section class="band pack dark"><div class="head"><h2><small><span lang="en">A real shoot, finished with AI</span><span lang="ro">Filmare reală, combinată cu AI</span></small><span lang="en">1 main film, 4 short versions and up to 15 images</span><span lang="ro">1 film principal, 4 variante scurte și până la 15 imagini</span></h2><p class="price"><span lang="en">€1,450</span><span lang="ro">1.450 €</span></p><p class="per"><span lang="en">Half a day of filming in Brașov, up to 3 products</span><span lang="ro">O jumătate de zi de filmare în Brașov, până la 3 produse</span></p></div>
+<div class="body"><div><div class="tiles film" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <ul><li><span lang="en">I film the real reflections, textures and details up close, then combine the footage with AI.</span><span lang="ro">Filmez de aproape reflexiile, texturile și detaliile reale, apoi combin cadrele cu AI.</span></li><li><span lang="en">You get one main film, 4 short versions for Reels and Stories, and 5 images for each product.</span><span lang="ro">Primești un film principal, 4 variante scurte pentru Reels și Stories și câte 5 imagini pentru fiecare produs.</span></li><li><span lang="en">If you continue monthly, I reuse the footage in the following months too.</span><span lang="ro">Dacă apoi continui lunar, refolosesc cadrele filmate și în lunile următoare.</span></li><li><span lang="en">Real models, a rented location, special props or travel outside Brașov are priced separately.</span><span lang="ro">Modelele reale, o locație închiriată, recuzita specială sau deplasarea în afara Brașovului se discută separat.</span></li></ul></div></section>
 
 <section class="band two"><h2><span lang="en">Included in every package</span><span lang="ro">Incluse în fiecare pachet</span></h2><div class="facts">
@@ -126,7 +172,7 @@ dialog button{flex:none;font:inherit;font-weight:700;min-height:48px;border:0;ba
 
 <section class="band two film-band"><h2><span lang="en">A campaign film with your story</span><span lang="ro">Un film de campanie cu povestea ta</span></h2><div class="body"><p><span lang="en">If there's a story behind your product, I'd turn it into a campaign film built like a documentary. It looks like a premium ad, but we also go into the workshop and hear the story directly from you.</span><span lang="ro">Dacă în spatele produsului e o poveste, aș face din ea un film de campanie construit ca un documentar. Arată ca o reclamă premium, dar intrăm și în atelier și auzim povestea direct de la tine.</span></p><p><span lang="en">It's a separate production that I make together with a director, so the price depends on the idea.</span><span lang="ro">E o producție separată, pe care o fac împreună cu un regizor sau o regizoare, iar prețul depinde de idee.</span></p><a href="/filmmaker/work/dyla/"><span lang="en">Watch the film about a designer and her atelier</span><span lang="ro">Vezi filmul despre o designeră și atelierul ei</span></a></div></section>
 
-<section class="band end dark"><div><h2><span lang="en">Which product would you start with?</span><span lang="ro">Cu ce produs ai vrea să începem?</span></h2><p><span lang="en">Send me a link or a photo of it on Instagram, tell me which package you like and if you need it by a certain date.</span><span lang="ro">Trimite-mi pe Instagram un link sau o poză cu el, spune-mi ce pachet îți place și dacă ai nevoie de materiale până la o anumită dată.</span></p></div><div><a class="btn" href="https://ig.me/m/bogdan.films"><span lang="en">Message me on Instagram</span><span lang="ro">Scrie-mi pe Instagram</span></a><p>@bogdan.films</p></div></section>
+<section class="band end dark"><div><h2><span lang="en">Which package would you start with?</span><span lang="ro">Cu ce pachet ai vrea să începem?</span></h2><p><span lang="en">Send me a link or a few photos on Instagram, tell me which package you like and if you need it by a certain date.</span><span lang="ro">Trimite-mi pe Instagram un link sau câteva poze, spune-mi ce pachet îți place și dacă ai nevoie de materiale până la o anumită dată.</span></p></div><div><a class="btn" href="https://ig.me/m/bogdan.films"><span lang="en">Message me on Instagram</span><span lang="ro">Scrie-mi pe Instagram</span></a><p>@bogdan.films</p></div></section>
 </main>
 <footer><a href="/filmmaker/">bogdanpascal.com</a><a href="https://www.instagram.com/bogdan.films/">Instagram</a></footer>
 <dialog id="player"><button type="button"><span lang="en">Close</span><span lang="ro">Închide</span></button></dialog>
@@ -154,7 +200,7 @@ let stopOther=()=>{};
 function playHere(a){
   stopOther();
   const v=document.createElement('video');
-  v.controls=v.autoplay=v.playsInline=true;
+  v.controls=v.autoplay=v.playsInline=true;v.poster=a.querySelector('img').src;
   const back=()=>{v.remove();v.replaceChildren();v.load();a.hidden=false}; // load() on an empty player stops its download
   stopOther=back;
   for(const u of a.dataset.video.split(' ')){const s=document.createElement('source');s.src=u;v.append(s)}
@@ -169,6 +215,10 @@ function openPlayer(a){
   f.title='Video';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;
   player.append(f);player.showModal();
 }
-player.addEventListener('close',()=>player.querySelector('iframe')?.remove());
+for(const a of document.querySelectorAll('.imgs a'))a.addEventListener('click',e=>{
+  if(e.ctrlKey||e.metaKey||e.shiftKey||!player.showModal)return;
+  e.preventDefault();stopOther();player.append(a.firstChild.cloneNode());player.showModal();
+});
+player.addEventListener('close',()=>player.querySelector('iframe,img')?.remove());
 player.addEventListener('click',e=>{if(e.target===player||e.target.closest('button'))player.close()});
 </script></body></html>
