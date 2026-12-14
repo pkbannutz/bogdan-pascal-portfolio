@@ -5,12 +5,14 @@ function labelTheme() {
   themeToggle.textContent = light ? 'Dark' : 'Light';
   themeToggle.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
 }
+if (themeToggle) {
 labelTheme();
 themeToggle.addEventListener('click', () => {
   themeRoot.dataset.theme = themeRoot.dataset.theme === 'light' ? 'dark' : 'light';
-  localStorage.setItem('bp-preview-theme', themeRoot.dataset.theme);
+  try { localStorage.setItem('bp-filmmaker-theme-v2', themeRoot.dataset.theme); } catch (error) {}
   labelTheme();
 });
+}
 
 const cuts = [...document.querySelectorAll('[data-cut]')];
 cuts.forEach((button) => button.addEventListener('click', () => {

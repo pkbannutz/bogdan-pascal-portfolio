@@ -1,5 +1,10 @@
 /* Equipment gallery: fixed image frames, finite manual browsing, two lazy expansion stages. */
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+// One observer for all media frames rather than one per image.
+const gearFitCallbacks = new WeakMap();
+const gearFitObserver = new ResizeObserver(entries => {
+  entries.forEach(entry => gearFitCallbacks.get(entry.target)?.());
+});
 
 function fitGearImage(img) {
   // A stable frame preserves card heights while images load.
@@ -76,7 +81,8 @@ function fitGearImage(img) {
 
   if (img.complete && img.naturalWidth) fit();
   else img.addEventListener('load', fit, { once: true });
-  new ResizeObserver(fit).observe(media);
+  gearFitCallbacks.set(media, fit);
+  gearFitObserver.observe(media);
 }
 
 function initializeGearSection(section) {
@@ -156,8 +162,8 @@ if (extraToggle && motionRegion && extraRegion) {
   const label = extraToggle.querySelector('[data-gear-more-label]');
   const status = document.querySelector('[data-gear-more-status]');
   const levels = [
-    { region: motionRegion, path: '/filmmaker/equipment/motion-sections.html?v=20261112', expected: 2, loaded: false },
-    { region: extraRegion, path: '/filmmaker/equipment/extra-sections.html?v=20261112b', expected: 5, loaded: false }
+    { region: motionRegion, path: '/filmmaker/equipment/motion-sections.html?v=20261214', expected: 2, loaded: false },
+    { region: extraRegion, path: '/filmmaker/equipment/extra-sections.html?v=20261214', expected: 5, loaded: false }
   ];
   let openCount = 0;
   let loading = false;
