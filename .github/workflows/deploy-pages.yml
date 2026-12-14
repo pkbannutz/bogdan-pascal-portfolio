@@ -50,6 +50,13 @@ jobs:
           if [ -d filmmaker ]; then cp -R filmmaker _site/filmmaker; rm -rf _site/filmmaker/_build; fi
           touch _site/.nojekyll
 
+      - name: Generate smaller equipment display images
+        continue-on-error: true
+        run: |
+          python3 -m venv "$RUNNER_TEMP/equipment-images"
+          "$RUNNER_TEMP/equipment-images/bin/python" -m pip install --disable-pip-version-check --quiet Pillow
+          "$RUNNER_TEMP/equipment-images/bin/python" .github/scripts/optimize_equipment_images.py _site
+
       - name: Generate and validate sitemap
         run: python3 .github/scripts/generate_sitemap.py _site
 
