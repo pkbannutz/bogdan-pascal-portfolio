@@ -75,3 +75,20 @@ if (video) {
     clock.textContent = String(Math.floor(seconds / 60)).padStart(2,'0') + ':' + String(seconds % 60).padStart(2,'0');
   });
 }
+
+// Reveal the selected service tab on narrow screens without moving the page vertically.
+const serviceRail = document.querySelector('.rail');
+if (serviceRail) {
+  const activeService = serviceRail.querySelector('[aria-current="page"]');
+  if (activeService) {
+    const revealActiveService = () => {
+      const railRect = serviceRail.getBoundingClientRect();
+      const activeRect = activeService.getBoundingClientRect();
+      if (activeRect.left < railRect.left || activeRect.right > railRect.right) {
+        serviceRail.scrollLeft += activeRect.left - railRect.left - (railRect.width - activeRect.width) / 2;
+      }
+    };
+    revealActiveService();
+    window.addEventListener('resize', revealActiveService, { passive: true });
+  }
+}
