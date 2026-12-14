@@ -75,6 +75,8 @@ video:fullscreen{object-fit:contain!important}
 /* While a small cover at the top plays, its video takes the large spot and the first cover moves to the side. */
 .reels>video{grid-area:1/1/3/2;display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.reels .reel[hidden]{display:none}
 .reels:has(>video) .reel:first-child{grid-area:1/2/2/3;aspect-ratio:auto}.reels:has(>video) .reel:first-child img{position:absolute;inset:0}.reels:has(>video) .reel div{font-size:15px}
+/* A wide film plays across the top, with the other two covers under it. */
+@media(min-width:821px){.reels:has(>.wide){grid-template:auto minmax(0,1fr)/1fr 1fr;aspect-ratio:1/1.004}.reels>.wide{grid-area:1/1/2/3;aspect-ratio:16/9}.reels:has(>.wide) .reel:first-child{grid-area:2/1/3/2}.reels:has(>.wide) .reel:not(:first-child){grid-area:2/2/3/3}}
 .side{display:grid;align-content:start;gap:10px}.side p{font-weight:700;line-height:1.3}.side p:nth-of-type(2){margin-top:12px}
 .shots,.imgs{display:grid;gap:clamp(6px,.8vw,12px)}.shots{grid-template-columns:repeat(3,minmax(0,1fr))}.imgs{grid-template-columns:repeat(5,minmax(0,1fr))}
 .shots video,.imgs img{display:block;width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;background:#ddd}
@@ -110,8 +112,8 @@ header{height:64px;padding-block:0}.lang button{height:40px}
 .hero .txt{gap:clamp(10px,1.8svh,22px)}.hero h1{font-size:clamp(27px,min(8.2vw,5svh),58px)}.hero .txt>p{font-size:clamp(14.5px,2.2svh,19px);line-height:1.42}.hero .btn{min-height:48px;padding-block:8px}
 .hero .reels{flex:1;min-height:220px;grid-template-rows:1fr 1fr}.hero .reels .reel{aspect-ratio:auto}.hero .reels .reel img{position:absolute;inset:0}
 /* On phones a playing video takes the whole top section, with a Close button under it. */
-.hero:has(.reels>video) .txt,.reels:has(>video) .reel{display:none}.reels:has(>video){display:block}
-.reels>video{height:calc(100svh - 150px);width:auto;max-width:100%;margin:auto}
+.hero:has(.reels>video:not(.wide)) .txt,.reels:has(>video) .reel{display:none}.reels:has(>video){display:block}
+.reels>video{height:calc(100svh - 150px);width:auto;max-width:100%;margin:auto}.reels>.wide{width:100%;height:auto;aspect-ratio:16/9}
 .shut{display:block;margin:8px auto 0;min-height:44px;padding:0 28px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-weight:700}
 .pack h2{font-size:clamp(28px,min(8vw,5.6svh),54px)}.pack .price{font-size:clamp(42px,min(11vw,7svh),76px)}
 .trial .body{display:contents}.trial .show{order:2}.trial ul{order:3}
@@ -151,7 +153,7 @@ header{height:64px;padding-block:0}.lang button{height:40px}
 <div class="reels">
 <a class="reel" data-video="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-campaign-main.mp4" href="https://www.instagram.com/bogdan.films/reel/DSksckWjNJU/"><img src="/assets/filmmaker/packages/campaign.jpg" alt="A farmer in a straw hat walking through an olive grove"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Full AI campaign video</span><span lang="ro">Video de campanie făcut integral cu AI</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
 <a class="reel" data-video="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-bag-main.mp4" href="https://www.instagram.com/bogdan.films/reel/DTxRY1AjFWm/"><img src="/assets/filmmaker/packages/model.jpg" alt="Close portrait of a model holding a dark leather product next to her face"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Video with a model</span><span lang="ro">Video cu model</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
-<a class="reel" href="https://www.instagram.com/bogdan.films/reel/De9m2cPsLh6/"><img src="/assets/filmmaker/packages/product.jpg" alt="A daisy reflected in the polished chrome wheel of a vintage car"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Product only video</span><span lang="ro">Video doar cu produsul</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
+<a class="reel" data-wide data-video="https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/offer-product-main.mp4" href="https://www.instagram.com/bogdan.films/reel/De9m2cPsLh6/"><img src="/assets/filmmaker/packages/product.jpg" alt="A daisy reflected in the polished chrome wheel of a vintage car"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 15v18l15-9z" fill="#11130f"/></svg><div><span lang="en">Product only video</span><span lang="ro">Video doar cu produsul</span><small><span lang="en">Personal project</span><span lang="ro">Proiect personal</span></small></div></a>
 </div></section>
 
 <section class="band pack first" id="packages"><div class="head"><h2><small><span lang="en">One shot</span><span lang="ro">Un singur cadru</span></small><span lang="en">A one take shot<br>3 images</span><span lang="ro">1 cadru continuu<br>3 imagini</span></h2><p class="price"><span lang="en">€150</span><span lang="ro">150 €</span></p><p class="per"><span lang="en">One time, for one product</span><span lang="ro">O singură dată, pentru un produs</span></p></div>
@@ -210,7 +212,7 @@ let stopOther=()=>{};
 function playHere(a){
   stopOther();
   const v=document.createElement('video');
-  v.controls=v.autoplay=v.playsInline=true;v.poster=a.querySelector('img').src;
+  v.controls=v.autoplay=v.playsInline=true;v.poster=a.querySelector('img').src;v.classList.toggle('wide','wide' in a.dataset);
   const x=document.createElement('button');x.type='button';x.className='shut';x.append(...player.firstElementChild.cloneNode(true).childNodes);x.onclick=()=>back();
   const back=()=>{x.remove();v.remove();v.replaceChildren();v.load();a.hidden=false}; // load() on an empty player stops its download
   stopOther=back;
