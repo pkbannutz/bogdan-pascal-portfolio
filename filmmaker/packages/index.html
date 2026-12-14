@@ -163,6 +163,7 @@ function playHere(a){
   a.hidden=true;a.after(v);v.focus();v.play().catch(()=>{});
 }
 function openPlayer(a){
+  stopOther();
   const f=document.createElement('iframe');
   f.src='https://www.instagram.com/reel/'+a.pathname.split('/')[3]+'/embed/';
   f.title='Video';f.allow='autoplay; encrypted-media; fullscreen';f.allowFullscreen=true;
