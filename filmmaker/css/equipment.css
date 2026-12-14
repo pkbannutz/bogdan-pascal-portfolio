@@ -114,10 +114,19 @@
     grid-auto-columns:calc((100% - var(--gear-gap))/2);
   }
 }
-@media(max-width:600px){
-  .gear-row{--gear-frame-height:235px;grid-auto-columns:82%;gap:1rem}
+@media(max-width:767px){
+  /* Two full cards plus half of the next card signal horizontal browsing. */
+  .gear-row{
+    --gear-gap:clamp(.65rem,2.4vw,1rem);
+    --gear-frame-height:clamp(110px,34vw,220px);
+    grid-auto-columns:calc((100% - var(--gear-gap) - var(--gear-gap)) / 2.5);
+    gap:var(--gear-gap);
+  }
   .gear-section{padding:1.7rem 0 2rem}
-  .gear-row strong{font-size:1.12rem}
+  .gear-row figure{gap:.55rem}
+  .gear-row strong{font-size:clamp(.85rem,2.7vw,1.05rem)}
+  .gear-row figcaption>span,.gear-row figcaption>small{font-size:.68rem}
+  .gear-row figcaption .gear-qty{font-size:.75rem}
 }
 
 /* Finite, manually browsed rows retain snap points and visible scrollbars. */
