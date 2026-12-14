@@ -65,3 +65,5 @@ hello@bogdanpascal.com
 Build new pages in this GitHub repository and deploy drafts to their final direct URLs on bogdanpascal.com. Keep drafts out of navigation, menus, page lists and sitemaps on the existing published site. Draft service pages may link to each other for review. Keep draft HTML marked noindex, nofollow. Add public navigation links only when Bogdan confirms that the page is finished and ready to show.
 
 The current draft entry points are /filmmaker/services/ and /filmmaker/equipment/. Keep all page source and required assets committed to GitHub. Local preview servers are optional conveniences.
+
+The client offer page lives at /filmmaker/packages/ (source: filmmaker/packages/index.html, images: assets/filmmaker/packages/). It is sent directly to clients, so keep it out of every menu, page list and sitemap permanently, and keep it noindex, nofollow. Its bp-standalone meta tag tells the publish script to leave its header alone. Every text exists in English and Romanian: always update both.
