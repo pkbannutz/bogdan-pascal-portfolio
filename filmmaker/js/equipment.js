@@ -7,12 +7,16 @@ const gearFitObserver = new ResizeObserver(entries => {
 });
 
 function fitGearImage(img) {
-  // A stable frame preserves card heights while images load.
-  if (img.parentElement.classList.contains('gear-media')) return;
-  const media = document.createElement('div');
-  media.className = 'gear-media';
-  img.parentNode.insertBefore(media, img);
-  media.appendChild(img);
+  // Frames are present in the HTML before the browser paints any image.
+  // Keep the legacy wrapping fallback for older cached fragments.
+  let media = img.parentElement;
+  if (!media.classList.contains('gear-media')) {
+    media = document.createElement('div');
+    media.className = 'gear-media';
+    img.parentNode.insertBefore(media, img);
+    media.appendChild(img);
+  }
+  if (gearFitCallbacks.has(media)) return;
 
   let bounds = null;
   let measured = false;
@@ -162,8 +166,8 @@ if (extraToggle && motionRegion && extraRegion) {
   const label = extraToggle.querySelector('[data-gear-more-label]');
   const status = document.querySelector('[data-gear-more-status]');
   const levels = [
-    { region: motionRegion, path: '/filmmaker/equipment/motion-sections.html?v=20261214', expected: 2, loaded: false },
-    { region: extraRegion, path: '/filmmaker/equipment/extra-sections.html?v=20261214', expected: 5, loaded: false }
+    { region: motionRegion, path: '/filmmaker/equipment/motion-sections.html?v=stable-frames-20261214', expected: 2, loaded: false },
+    { region: extraRegion, path: '/filmmaker/equipment/extra-sections.html?v=stable-frames-20261214', expected: 5, loaded: false }
   ];
   let openCount = 0;
   let loading = false;
