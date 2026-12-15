@@ -357,11 +357,8 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .pack .head::after{content:var(--ai);grid-area:1/3;align-self:center;justify-self:start;white-space:pre;text-align:center;border:2px solid currentColor;padding:4px 7px;font-size:12px;font-weight:700;line-height:1.15;letter-spacing:.01em}
 .kit>.box:has(video,.reel)>.bl::after{content:var(--ai1);display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 5px;border:1.5px solid currentColor;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
 @media(max-width:480px){.pack .head::after{font-size:11px;padding:4px 6px}}
-/* When the box does not fit beside the price, it goes on its own line under it. */
-.pack .head.stack::after{grid-area:2/1/3/-1}
-.pack .head.stack>.per{grid-area:3/1/4/-1}
-.pack .head.stack h2>span{grid-area:4/1/5/-1}
-.pack .head.stack>p:last-child:not(.per){grid-area:5/1/6/-1}
+/* Commercial too: name, price and box on one line. */
+.campaign:not(.original) .head>.price{grid-area:1/2}.campaign:not(.original) .head>.per{grid-area:2/1/3/-1}.campaign:not(.original) .head h2>span{grid-area:3/1/4/-1}
 .kit>.box:has(video,.reel)>.bl::after{white-space:normal;max-width:100%}
 </style></head><body>
 <header><div class="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 938" role="img" aria-label="Bogdan Pascal logo"><path fill="#11130f" fill-rule="evenodd" d="M371,472 364,469 253,533 325,575 332,582 336,590 336,606 332,614 322,623 169,711 169,840 381,718 399,705 416,688 430,668 440,647 447,621 448,583 444,561 433,533 417,509 398,490ZM1,194 1,365 8,384 21,399 139,468 251,404 248,401 113,324 112,258Z"/><path fill="#6b7064" fill-rule="evenodd" d="M1,0 1,106 4,117 12,131 22,141 322,314 332,323 337,336 336,347 332,355 322,364 28,533 21,538 8,553 1,572 1,937 88,887 100,876 108,863 112,849 112,614 371,465 393,451 406,440 417,428 433,404 444,376 448,354 447,316 438,285 430,269 420,254 394,228 381,219Z"/></svg>Bogdan Pascal</div>
@@ -459,11 +456,11 @@ function playHere(a){
   v.src=a.dataset.video;
   a.hidden=true;a.after(v,t,x);tick();v.focus({preventScroll:true});v.play().catch(()=>{});
 }
-/* Keep the real or AI box beside the price: shrink the price a little if needed, and only if that is not enough, put the box under it. */
+/* Keep the package name, price and real or AI box on one line. */
 const heads=[...document.querySelectorAll('.pack .head')];
-const fit=()=>{for(const h of heads){const p=h.querySelector('.price');h.classList.remove('stack');p.style.fontSize='';const f0=parseFloat(getComputedStyle(p).fontSize);
-  for(let k=1;h.scrollWidth>h.clientWidth+1&&k>=.66;k-=.03)p.style.fontSize=f0*k+'px'; // first make the price a little smaller
-  if(h.scrollWidth>h.clientWidth+1){p.style.fontSize='';h.classList.add('stack')}}};
+const fit=()=>{for(const h of heads){const els=[h.querySelector('.price'),h.querySelector('h2>small')].filter(Boolean);
+  for(const e of els)e.style.fontSize='';const f0=els.map(e=>parseFloat(getComputedStyle(e).fontSize));
+  for(let k=1;h.scrollWidth>h.clientWidth+1&&k>=.4;k-=.03)els.forEach((e,n)=>e.style.fontSize=f0[n]*k+'px')}}; // shrink title and price together so the box always fits on their line
 fit();addEventListener('resize',fit);addEventListener('hashchange',()=>requestAnimationFrame(fit));document.fonts&&document.fonts.ready.then(fit);
 for(const b of document.querySelectorAll('[id^="l-"]'))b.addEventListener('click',()=>requestAnimationFrame(fit));
 </script></body></html>
