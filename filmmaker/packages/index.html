@@ -357,8 +357,9 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .pack .head::after{content:var(--ai);grid-area:1/3;align-self:center;justify-self:start;white-space:pre;text-align:center;border:2px solid currentColor;padding:4px 7px;font-size:12px;font-weight:700;line-height:1.15;letter-spacing:.01em}
 .kit>.box:has(video,.reel)>.bl::after{content:var(--ai1);display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 5px;border:1.5px solid currentColor;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
 @media(max-width:480px){.pack .head::after{font-size:11px;padding:4px 6px}}
-/* The Dyla and TUI videos themselves have no AI, so their video labels carry no tag; only the package box says it. */
-.story .kit .bl::after,.campaign:not(.original) .kit .bl::after{content:none}
+/* Fully AI packages: every content box, videos and images, carries the AI tag. Hybrid packages: no tag inside the content boxes, only the box by the price. */
+.teaser .kit>.box>.bl::after,.trial .kit>.box>.bl::after,.monthly .kit>.box>.bl::after,.original .kit>.box>.bl::after{content:var(--ai1);display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 5px;border:1.5px solid currentColor;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
+.dark .kit .bl::after,.story .kit .bl::after,.campaign:not(.original) .kit .bl::after{content:none!important}
 /* Commercial too: name, price and box on one line. */
 .campaign:not(.original) .head>.price{grid-area:1/2}.campaign:not(.original) .head>.per{grid-area:2/1/3/-1}.campaign:not(.original) .head h2>span{grid-area:3/1/4/-1}
 .kit>.box:has(video,.reel)>.bl::after{white-space:normal;max-width:100%}
