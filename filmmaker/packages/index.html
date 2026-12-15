@@ -351,15 +351,18 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .kit .reel svg{width:26px;top:5px;right:5px}
 .kit video.play{height:calc(100svh - 280px)!important}}
 
-/* How much is real: a small badge by the package name and on every video box. */
-.teaser,.trial,.monthly,.original{--ai:"100% AI"}.dark,.story{--ai:"80% real"}.campaign:not(.original){--ai:"95% real"}
-.pack .head>.per::before,.kit>.box:has(video,.reel)>.bl::after{content:var(--ai);display:inline-block;vertical-align:1px;padding:3px 7px 2px;border-radius:99px;background:var(--ink,#11130f);color:var(--lime,#e2ff66);font-size:11px;font-weight:700;line-height:1.1;letter-spacing:.02em;white-space:nowrap}
-.pack .head>.per::before{margin-right:8px}
-.kit>.box:has(video,.reel)>.bl::after{margin-left:6px;font-size:10px;padding:2px 6px 1px}
-.dark .head>.per::before,.dark .kit>.box>.bl::after{background:var(--lime,#e2ff66);color:var(--ink,#11130f)}
-.lime .head>.per::before,.lime .kit>.box>.bl::after{background:var(--ink,#11130f);color:var(--lime,#e2ff66)}
-/* Laptop: the gallery ends on the same line as the last line of text, not floating lower. */
-@media(min-width:821px){.pack.pack:has(.kit){grid-template-rows:auto auto;align-content:center}.pack .kit,.pack .body>div:has(>.kit),.monthly .sea,.trial .kit{align-self:end}}
+/* How much is real: a box right after the price, and a small tag on every video box. */
+.teaser,.trial,.monthly,.original{--ai:"AI";--ai1:"AI"}.dark,.story{--ai:"80% real\A 20% AI";--ai1:"80% real, 20% AI"}.campaign:not(.original){--ai:"95% real\A 5% AI";--ai1:"95% real, 5% AI"}
+.pack .head{grid-template-columns:auto auto minmax(0,1fr)}
+.pack .head::after{content:var(--ai);grid-area:1/3;align-self:center;justify-self:start;white-space:pre;text-align:center;border:2px solid currentColor;padding:4px 7px;font-size:12px;font-weight:700;line-height:1.15;letter-spacing:.01em}
+.kit>.box:has(video,.reel)>.bl::after{content:var(--ai1);display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 5px;border:1.5px solid currentColor;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
+@media(max-width:480px){.pack .head::after{font-size:11px;padding:4px 6px}}
+/* When the box does not fit beside the price, it goes on its own line under it. */
+.pack .head.stack::after{grid-area:2/1/3/-1}
+.pack .head.stack>.per{grid-area:3/1/4/-1}
+.pack .head.stack h2>span{grid-area:4/1/5/-1}
+.pack .head.stack>p:last-child:not(.per){grid-area:5/1/6/-1}
+.kit>.box:has(video,.reel)>.bl::after{white-space:normal;max-width:100%}
 </style></head><body>
 <header><div class="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 938" role="img" aria-label="Bogdan Pascal logo"><path fill="#11130f" fill-rule="evenodd" d="M371,472 364,469 253,533 325,575 332,582 336,590 336,606 332,614 322,623 169,711 169,840 381,718 399,705 416,688 430,668 440,647 447,621 448,583 444,561 433,533 417,509 398,490ZM1,194 1,365 8,384 21,399 139,468 251,404 248,401 113,324 112,258Z"/><path fill="#6b7064" fill-rule="evenodd" d="M1,0 1,106 4,117 12,131 22,141 322,314 332,323 337,336 336,347 332,355 322,364 28,533 21,538 8,553 1,572 1,937 88,887 100,876 108,863 112,849 112,614 371,465 393,451 406,440 417,428 433,404 444,376 448,354 447,316 438,285 430,269 420,254 394,228 381,219Z"/></svg>Bogdan Pascal</div>
 <div class="lang" role="group" aria-label="Language"><button id="l-en" type="button" aria-pressed="true" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg>EN</button><button id="l-ro" type="button" aria-pressed="false" aria-label="Română"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#002b7f" d="M0 0h20v40H0z"/><path fill="#fcd116" d="M20 0h20v40H20z"/><path fill="#ce1126" d="M40 0h20v40H40z"/></svg>RO</button></div></header>
@@ -456,4 +459,11 @@ function playHere(a){
   v.src=a.dataset.video;
   a.hidden=true;a.after(v,t,x);tick();v.focus({preventScroll:true});v.play().catch(()=>{});
 }
+/* Keep the real or AI box beside the price: shrink the price a little if needed, and only if that is not enough, put the box under it. */
+const heads=[...document.querySelectorAll('.pack .head')];
+const fit=()=>{for(const h of heads){const p=h.querySelector('.price');h.classList.remove('stack');p.style.fontSize='';const f0=parseFloat(getComputedStyle(p).fontSize);
+  for(let k=1;h.scrollWidth>h.clientWidth+1&&k>=.66;k-=.03)p.style.fontSize=f0*k+'px'; // first make the price a little smaller
+  if(h.scrollWidth>h.clientWidth+1){p.style.fontSize='';h.classList.add('stack')}}};
+fit();addEventListener('resize',fit);addEventListener('hashchange',()=>requestAnimationFrame(fit));document.fonts&&document.fonts.ready.then(fit);
+for(const b of document.querySelectorAll('[id^="l-"]'))b.addEventListener('click',()=>requestAnimationFrame(fit));
 </script></body></html>
