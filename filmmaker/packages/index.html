@@ -468,7 +468,7 @@ for(const i of ids)document.getElementById('l-'+i).addEventListener('click',()=>
 }
 /* One shot clips loop silently like GIFs while they are on screen. They never open. */
 const seen=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?e.target.play().catch(()=>{}):e.target.pause()},{rootMargin:'200px'});
-for(const v of document.querySelectorAll('.shots video,.tee video,.clip video,.row video')){v.muted=true;seen.observe(v)}
+for(const v of document.querySelectorAll('video[loop]')){v.muted=true;seen.observe(v)}
 /* Videos play only in their own place on the page: no popup, no full screen. A click pauses and plays. Without scripts the links open Instagram. */
 const reels=[...document.querySelectorAll('.reel[data-video]')];
 for(const a of document.querySelectorAll('.reel[data-video],.eg'))a.addEventListener('click',e=>{
