@@ -1,0 +1,1287 @@
+{
+ "about": "Search tags for every project on bogdanpascal.com (work pages and the offer page). Read by the site search; not shown on any page.",
+ "updated": "2026-12-15",
+ "projects": [
+  {
+   "id": "dyla",
+   "title": "Dyla's Atelier: A Designer's Story",
+   "client": "Dyla's Atelier",
+   "url": "/filmmaker/work/dyla/",
+   "type": "Portrait documentary",
+   "where": [
+    "work",
+    "offer"
+   ],
+   "tags": {
+    "en": [
+     "fashion",
+     "clothing",
+     "bespoke clothing",
+     "bridal",
+     "wedding dress",
+     "dress",
+     "tailoring",
+     "designer",
+     "atelier",
+     "workshop",
+     "sewing",
+     "craft",
+     "handmade",
+     "behind the scenes",
+     "making of",
+     "documentary",
+     "portrait documentary",
+     "brand story",
+     "interview",
+     "models",
+     "fitting",
+     "on location",
+     "small business",
+     "luxury",
+     "white",
+     "natural light"
+    ],
+    "ro": [
+     "modă",
+     "haine",
+     "îmbrăcăminte",
+     "haine la comandă",
+     "rochie de mireasă",
+     "rochie",
+     "croitorie",
+     "designer",
+     "atelier",
+     "cusut",
+     "meșteșug",
+     "făcut manual",
+     "în spatele scenei",
+     "cum se face",
+     "documentar",
+     "povestea brandului",
+     "interviu",
+     "modele",
+     "probă",
+     "la locație",
+     "afacere mică",
+     "lux"
+    ]
+   }
+  },
+  {
+   "id": "ffern",
+   "title": "Ffern: Discover Summer 23",
+   "client": "Ffern",
+   "url": "/filmmaker/work/ffern/",
+   "type": "Spec ad",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "perfume",
+     "fragrance",
+     "beauty",
+     "cosmetics",
+     "bottle",
+     "product",
+     "product only",
+     "no people",
+     "tabletop",
+     "still life",
+     "packaging",
+     "liquid",
+     "macro",
+     "close up",
+     "warm",
+     "summer",
+     "natural",
+     "luxury",
+     "spec ad"
+    ],
+    "ro": [
+     "parfum",
+     "parfumerie",
+     "frumusețe",
+     "cosmetice",
+     "sticlă",
+     "produs",
+     "fără oameni",
+     "pe masă",
+     "ambalaj",
+     "lichid",
+     "macro",
+     "prim plan",
+     "vară",
+     "natural",
+     "lux"
+    ]
+   }
+  },
+  {
+   "id": "geodome",
+   "title": "GeoDomeX: Hers by Day, His by Night",
+   "client": "GeoDomeX",
+   "url": "/filmmaker/work/geodome/",
+   "type": "Commercial",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "garden",
+     "home",
+     "outdoor living",
+     "dome",
+     "garden room",
+     "backyard",
+     "architecture",
+     "space",
+     "interior",
+     "yoga",
+     "wellness",
+     "relaxation",
+     "lifestyle",
+     "day and night",
+     "neon",
+     "night",
+     "model",
+     "testimonial",
+     "hero film",
+     "reels",
+     "commercial"
+    ],
+    "ro": [
+     "grădină",
+     "casă",
+     "curte",
+     "dom",
+     "cameră în grădină",
+     "arhitectură",
+     "spațiu",
+     "interior",
+     "yoga",
+     "wellness",
+     "relaxare",
+     "stil de viață",
+     "zi și noapte",
+     "noapte",
+     "model",
+     "reclamă"
+    ]
+   }
+  },
+  {
+   "id": "had-a-dream",
+   "title": "I Had A Dream Last Night",
+   "client": "BTHEVISUAL",
+   "url": "/filmmaker/work/had-a-dream/",
+   "type": "Beauty film",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "beauty",
+     "makeup",
+     "flowers",
+     "pink",
+     "studio",
+     "models",
+     "women",
+     "portrait",
+     "dreamy",
+     "fashion",
+     "art film",
+     "colour"
+    ],
+    "ro": [
+     "frumusețe",
+     "machiaj",
+     "flori",
+     "roz",
+     "studio",
+     "modele",
+     "femei",
+     "portret",
+     "visător",
+     "modă",
+     "film artistic"
+    ]
+   }
+  },
+  {
+   "id": "inanimate-girl",
+   "title": "Fauness: Inanimate Girl",
+   "client": "Fauness",
+   "url": "/filmmaker/work/inanimate-girl/",
+   "type": "Music video",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "music video",
+     "music",
+     "artist",
+     "band",
+     "dance",
+     "performance",
+     "story",
+     "home",
+     "interior",
+     "sea",
+     "coast",
+     "outdoor",
+     "dreamy",
+     "emotional"
+    ],
+    "ro": [
+     "videoclip",
+     "muzică",
+     "artist",
+     "dans",
+     "poveste",
+     "casă",
+     "interior",
+     "mare",
+     "coastă",
+     "exterior",
+     "emoționant"
+    ]
+   }
+  },
+  {
+   "id": "leo",
+   "title": "Dear Leo",
+   "client": "Dear Leo",
+   "url": "/filmmaker/work/leo/",
+   "type": "Online content series",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "family",
+     "baby",
+     "parenting",
+     "mother",
+     "motherhood",
+     "children",
+     "lifestyle",
+     "nature",
+     "lake",
+     "swimming",
+     "outdoor",
+     "summer",
+     "picnic",
+     "emotional",
+     "social media",
+     "content series"
+    ],
+    "ro": [
+     "familie",
+     "bebeluș",
+     "părinți",
+     "mamă",
+     "maternitate",
+     "copii",
+     "stil de viață",
+     "natură",
+     "lac",
+     "înot",
+     "exterior",
+     "vară",
+     "picnic",
+     "emoționant",
+     "social media",
+     "serie de conținut"
+    ]
+   }
+  },
+  {
+   "id": "lorange",
+   "title": "L'Orange",
+   "client": "L'Orange",
+   "url": "/filmmaker/work/lorange/",
+   "type": "Online content series",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "drinks",
+     "beverage",
+     "cocktail",
+     "orange",
+     "citrus",
+     "summer",
+     "fresh",
+     "food",
+     "product",
+     "tabletop",
+     "still life",
+     "book",
+     "lifestyle",
+     "colour",
+     "social media",
+     "content series"
+    ],
+    "ro": [
+     "băuturi",
+     "cocktail",
+     "portocală",
+     "citrice",
+     "vară",
+     "proaspăt",
+     "mâncare",
+     "produs",
+     "pe masă",
+     "carte",
+     "stil de viață",
+     "social media",
+     "serie de conținut"
+    ]
+   }
+  },
+  {
+   "id": "miki",
+   "title": "Miki with Love",
+   "client": "Miki With Love Cosmetics",
+   "url": "/filmmaker/work/miki/",
+   "type": "Commercial",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "beauty",
+     "makeup",
+     "cosmetics",
+     "eyeshadow",
+     "skincare",
+     "palette",
+     "models",
+     "portrait",
+     "diversity",
+     "garden",
+     "flowers",
+     "outdoor",
+     "natural light",
+     "colour",
+     "teaser",
+     "commercial"
+    ],
+    "ro": [
+     "frumusețe",
+     "machiaj",
+     "cosmetice",
+     "fard de pleoape",
+     "îngrijirea pielii",
+     "paletă",
+     "modele",
+     "portret",
+     "diversitate",
+     "grădină",
+     "flori",
+     "exterior",
+     "lumină naturală",
+     "reclamă"
+    ]
+   }
+  },
+  {
+   "id": "mojo-hair",
+   "title": "Mojo Hair: Get the Look and How To series",
+   "client": "Mojo",
+   "url": "/filmmaker/work/mojo-hair/",
+   "type": "Online commercials",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "hair",
+     "haircare",
+     "hair styling",
+     "barber",
+     "salon",
+     "grooming",
+     "men",
+     "tutorial",
+     "how to",
+     "beauty",
+     "product",
+     "models",
+     "colour grading",
+     "graphics",
+     "series",
+     "online ads"
+    ],
+    "ro": [
+     "păr",
+     "îngrijirea părului",
+     "coafat",
+     "frizerie",
+     "salon",
+     "îngrijire bărbați",
+     "bărbați",
+     "tutorial",
+     "frumusețe",
+     "produs",
+     "modele",
+     "colorizare",
+     "grafică",
+     "serie",
+     "reclame online"
+    ]
+   }
+  },
+  {
+   "id": "mojo-skincare",
+   "title": "Mojo Skincare: Scrub and Go",
+   "client": "Mojo",
+   "url": "/filmmaker/work/mojo-skincare/",
+   "type": "Online commercials",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "skincare",
+     "grooming",
+     "men",
+     "face scrub",
+     "bathroom",
+     "beauty",
+     "cosmetics",
+     "product",
+     "model",
+     "award",
+     "online ads"
+    ],
+    "ro": [
+     "îngrijirea pielii",
+     "îngrijire bărbați",
+     "bărbați",
+     "exfoliant",
+     "baie",
+     "frumusețe",
+     "cosmetice",
+     "produs",
+     "model",
+     "premiu",
+     "reclame online"
+    ]
+   }
+  },
+  {
+   "id": "new-grounds",
+   "title": "New Grounds",
+   "client": "BTHEVISUAL",
+   "url": "/filmmaker/work/new-grounds/",
+   "type": "Fashion film",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "fashion",
+     "fashion film",
+     "clothing",
+     "dress",
+     "model",
+     "beauty",
+     "flowers",
+     "roses",
+     "nature",
+     "forest",
+     "lake",
+     "outdoor",
+     "on location",
+     "art film",
+     "dreamy"
+    ],
+    "ro": [
+     "modă",
+     "film de modă",
+     "haine",
+     "rochie",
+     "model",
+     "frumusețe",
+     "flori",
+     "trandafiri",
+     "natură",
+     "pădure",
+     "lac",
+     "exterior",
+     "la locație",
+     "film artistic"
+    ]
+   }
+  },
+  {
+   "id": "particle",
+   "title": "Particle: For Men",
+   "client": "Particle",
+   "url": "/filmmaker/work/particle/",
+   "type": "Commercial",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "skincare",
+     "grooming",
+     "men",
+     "face cream",
+     "bathroom",
+     "sport",
+     "tennis",
+     "beauty",
+     "product",
+     "model",
+     "commercial"
+    ],
+    "ro": [
+     "îngrijirea pielii",
+     "îngrijire bărbați",
+     "bărbați",
+     "cremă de față",
+     "baie",
+     "sport",
+     "tenis",
+     "frumusețe",
+     "produs",
+     "model",
+     "reclamă"
+    ]
+   }
+  },
+  {
+   "id": "push",
+   "title": "Speedo: Push. Repeat",
+   "client": "Speedo",
+   "url": "/filmmaker/work/push/",
+   "type": "Online content",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "sport",
+     "sports",
+     "swimming",
+     "swimwear",
+     "pool",
+     "underwater",
+     "athlete",
+     "fitness",
+     "training",
+     "clothing",
+     "social media",
+     "vertical"
+    ],
+    "ro": [
+     "sport",
+     "înot",
+     "costume de baie",
+     "piscină",
+     "sub apă",
+     "sportiv",
+     "fitness",
+     "antrenament",
+     "haine",
+     "social media",
+     "vertical"
+    ]
+   }
+  },
+  {
+   "id": "rawpot",
+   "title": "RawPot Health",
+   "client": "RawPot Health",
+   "url": "/filmmaker/work/rawpot/",
+   "type": "Online content series",
+   "where": [
+    "work",
+    "offer"
+   ],
+   "tags": {
+    "en": [
+     "health",
+     "wellness",
+     "honey",
+     "bee products",
+     "propolis",
+     "royal jelly",
+     "natural",
+     "organic",
+     "food",
+     "supplements",
+     "product",
+     "jars",
+     "bottles",
+     "tabletop",
+     "still life",
+     "close up",
+     "macro",
+     "nature",
+     "flowers",
+     "bees",
+     "no people",
+     "AI",
+     "shorts",
+     "vertical",
+     "images"
+    ],
+    "ro": [
+     "sănătate",
+     "wellness",
+     "miere",
+     "produse apicole",
+     "propolis",
+     "lăptișor de matcă",
+     "natural",
+     "organic",
+     "mâncare",
+     "suplimente",
+     "produs",
+     "borcane",
+     "sticle",
+     "pe masă",
+     "prim plan",
+     "macro",
+     "natură",
+     "flori",
+     "albine",
+     "fără oameni",
+     "AI",
+     "variante scurte",
+     "vertical",
+     "imagini"
+    ]
+   }
+  },
+  {
+   "id": "renais",
+   "title": "Renais: Anniversary Bottle",
+   "client": "Renais",
+   "url": "/filmmaker/work/renais/",
+   "type": "Commercial",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "drinks",
+     "spirits",
+     "gin",
+     "alcohol",
+     "bottle",
+     "packaging",
+     "limited edition",
+     "gold",
+     "luxury",
+     "product",
+     "product only",
+     "no people",
+     "tabletop",
+     "macro",
+     "close up",
+     "liquid",
+     "bubbles",
+     "commercial"
+    ],
+    "ro": [
+     "băuturi",
+     "băuturi spirtoase",
+     "gin",
+     "alcool",
+     "sticlă",
+     "ambalaj",
+     "ediție limitată",
+     "auriu",
+     "lux",
+     "produs",
+     "fără oameni",
+     "pe masă",
+     "macro",
+     "prim plan",
+     "lichid",
+     "bule",
+     "reclamă"
+    ]
+   }
+  },
+  {
+   "id": "sarah",
+   "title": "Sarah Chapman: Best Sellers Trio",
+   "client": "Sarah Chapman",
+   "url": "/filmmaker/work/sarah/",
+   "type": "Online content",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "skincare",
+     "beauty",
+     "cosmetics",
+     "serum",
+     "cream",
+     "product",
+     "product only",
+     "hands",
+     "texture",
+     "close up",
+     "macro",
+     "vertical",
+     "social media"
+    ],
+    "ro": [
+     "îngrijirea pielii",
+     "frumusețe",
+     "cosmetice",
+     "ser",
+     "cremă",
+     "produs",
+     "fără oameni",
+     "mâini",
+     "textură",
+     "prim plan",
+     "macro",
+     "vertical",
+     "social media"
+    ]
+   }
+  },
+  {
+   "id": "sky-above",
+   "title": "Sky Above",
+   "client": "BTHEVISUAL",
+   "url": "/filmmaker/work/sky-above/",
+   "type": "Short sci fi film",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "short film",
+     "sci fi",
+     "narrative",
+     "fiction",
+     "beach",
+     "sea",
+     "sunset",
+     "golden hour",
+     "dreamy",
+     "art film",
+     "cinematic"
+    ],
+    "ro": [
+     "scurtmetraj",
+     "sci fi",
+     "ficțiune",
+     "poveste",
+     "plajă",
+     "mare",
+     "apus",
+     "film artistic",
+     "cinematic"
+    ]
+   }
+  },
+  {
+   "id": "speedo",
+   "title": "Speedo: Online content series",
+   "client": "Speedo",
+   "url": "/filmmaker/work/speedo/",
+   "type": "Online content series",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "sport",
+     "sports",
+     "swimming",
+     "swimwear",
+     "pool",
+     "underwater",
+     "athletes",
+     "models",
+     "clothing",
+     "graphics",
+     "vertical",
+     "social media",
+     "content series"
+    ],
+    "ro": [
+     "sport",
+     "înot",
+     "costume de baie",
+     "piscină",
+     "sub apă",
+     "sportivi",
+     "modele",
+     "haine",
+     "grafică",
+     "vertical",
+     "social media",
+     "serie de conținut"
+    ]
+   }
+  },
+  {
+   "id": "therme",
+   "title": "Therme: Therme Group x BBC StoryWorks",
+   "client": "Therme Group",
+   "url": "/filmmaker/work/therme/",
+   "type": "Branded content and documentary",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "wellness",
+     "spa",
+     "health",
+     "pools",
+     "sauna",
+     "leisure",
+     "tourism",
+     "family",
+     "lake",
+     "nature",
+     "documentary",
+     "branded content",
+     "interview",
+     "people",
+     "space",
+     "architecture",
+     "Bucharest",
+     "Romania"
+    ],
+    "ro": [
+     "wellness",
+     "spa",
+     "sănătate",
+     "piscine",
+     "saună",
+     "relaxare",
+     "turism",
+     "familie",
+     "lac",
+     "natură",
+     "documentar",
+     "conținut de brand",
+     "interviu",
+     "oameni",
+     "spațiu",
+     "arhitectură",
+     "București",
+     "România"
+    ]
+   }
+  },
+  {
+   "id": "this-is-an-ode",
+   "title": "This Is An Ode",
+   "client": "BTHEVISUAL",
+   "url": "/filmmaker/work/this-is-an-ode/",
+   "type": "Spec ad",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "travel",
+     "tourism",
+     "holiday",
+     "sea",
+     "coast",
+     "island",
+     "sunset",
+     "aerial",
+     "drone",
+     "nature",
+     "hotel",
+     "adventure",
+     "spec ad"
+    ],
+    "ro": [
+     "călătorii",
+     "turism",
+     "vacanță",
+     "mare",
+     "coastă",
+     "insulă",
+     "apus",
+     "filmare aeriană",
+     "dronă",
+     "natură",
+     "hotel",
+     "aventură"
+    ]
+   }
+  },
+  {
+   "id": "thorpepark",
+   "title": "Thorpe Park: Thrill Runners",
+   "client": "Thorpe Park",
+   "url": "/filmmaker/work/thorpepark/",
+   "type": "Branded content",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "theme park",
+     "rollercoaster",
+     "parkour",
+     "freerunning",
+     "action",
+     "sport",
+     "stunts",
+     "entertainment",
+     "leisure",
+     "graphics",
+     "youtube",
+     "branded content"
+    ],
+    "ro": [
+     "parc de distracții",
+     "roller coaster",
+     "parkour",
+     "acțiune",
+     "sport",
+     "cascadorii",
+     "divertisment",
+     "grafică",
+     "youtube",
+     "conținut de brand"
+    ]
+   }
+  },
+  {
+   "id": "tui-romania",
+   "title": "TUI Romania",
+   "client": "TUI",
+   "url": "/filmmaker/work/tui-romania/",
+   "type": "Commercial",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "travel",
+     "tourism",
+     "holiday",
+     "resort",
+     "hotel",
+     "pool",
+     "beach",
+     "sea",
+     "family",
+     "children",
+     "couples",
+     "food",
+     "drinks",
+     "sport",
+     "tennis",
+     "lifestyle",
+     "Romania",
+     "commercial"
+    ],
+    "ro": [
+     "călătorii",
+     "turism",
+     "vacanță",
+     "resort",
+     "hotel",
+     "piscină",
+     "plajă",
+     "mare",
+     "familie",
+     "copii",
+     "cupluri",
+     "mâncare",
+     "băuturi",
+     "sport",
+     "tenis",
+     "stil de viață",
+     "România",
+     "reclamă"
+    ]
+   }
+  },
+  {
+   "id": "yutaka",
+   "title": "Yutaka: Explore the true taste of Japan",
+   "client": "Yutaka",
+   "url": "/filmmaker/work/yutaka/",
+   "type": "Commercial",
+   "where": [
+    "work"
+   ],
+   "tags": {
+    "en": [
+     "food",
+     "Japanese food",
+     "sushi",
+     "cooking",
+     "chef",
+     "restaurant",
+     "dinner",
+     "family",
+     "friends",
+     "home",
+     "kitchen",
+     "product",
+     "packaging",
+     "commercial"
+    ],
+    "ro": [
+     "mâncare",
+     "mâncare japoneză",
+     "sushi",
+     "gătit",
+     "bucătar",
+     "restaurant",
+     "cină",
+     "familie",
+     "prieteni",
+     "acasă",
+     "bucătărie",
+     "produs",
+     "ambalaj",
+     "reclamă"
+    ]
+   }
+  },
+  {
+   "id": "aura-oliva",
+   "title": "Aura Oliva",
+   "client": "Aura Oliva",
+   "url": "/filmmaker/packages/#ro",
+   "type": "Full AI campaign video",
+   "where": [
+    "offer"
+   ],
+   "tags": {
+    "en": [
+     "AI",
+     "AI video",
+     "olive oil",
+     "food",
+     "farm",
+     "agriculture",
+     "harvest",
+     "olives",
+     "family",
+     "dinner",
+     "production line",
+     "factory",
+     "bottle",
+     "product",
+     "campaign",
+     "hero video",
+     "nature",
+     "countryside"
+    ],
+    "ro": [
+     "AI",
+     "video AI",
+     "ulei de măsline",
+     "mâncare",
+     "fermă",
+     "agricultură",
+     "recoltă",
+     "măsline",
+     "familie",
+     "cină",
+     "linie de producție",
+     "fabrică",
+     "sticlă",
+     "produs",
+     "campanie",
+     "natură",
+     "la țară"
+    ]
+   }
+  },
+  {
+   "id": "zara-bag",
+   "title": "Zara: leather bag",
+   "client": "Zara",
+   "url": "/filmmaker/packages/",
+   "type": "Edited video with a model",
+   "where": [
+    "offer"
+   ],
+   "tags": {
+    "en": [
+     "AI",
+     "fashion",
+     "accessories",
+     "bag",
+     "handbag",
+     "leather",
+     "model",
+     "portrait",
+     "clothing",
+     "product",
+     "single shot",
+     "images"
+    ],
+    "ro": [
+     "AI",
+     "modă",
+     "accesorii",
+     "geantă",
+     "piele",
+     "model",
+     "portret",
+     "haine",
+     "produs",
+     "un singur cadru",
+     "imagini"
+    ]
+   }
+  },
+  {
+   "id": "porsche",
+   "title": "Porsche: vintage car with daisies",
+   "client": "Porsche",
+   "url": "/filmmaker/packages/",
+   "type": "Video with no people",
+   "where": [
+    "offer"
+   ],
+   "tags": {
+    "en": [
+     "AI",
+     "cars",
+     "automotive",
+     "vintage car",
+     "classic car",
+     "flowers",
+     "daisies",
+     "surreal",
+     "product",
+     "no people",
+     "images"
+    ],
+    "ro": [
+     "AI",
+     "mașini",
+     "auto",
+     "mașină de epocă",
+     "mașină clasică",
+     "flori",
+     "margarete",
+     "suprarealist",
+     "produs",
+     "fără oameni",
+     "imagini"
+    ]
+   }
+  },
+  {
+   "id": "brunello",
+   "title": "Brunello Cucinelli: white shirt",
+   "client": "Brunello Cucinelli",
+   "url": "/filmmaker/packages/",
+   "type": "Video with a model",
+   "where": [
+    "offer"
+   ],
+   "tags": {
+    "en": [
+     "AI",
+     "fashion",
+     "clothing",
+     "shirt",
+     "luxury",
+     "model",
+     "portrait",
+     "studio",
+     "minimal",
+     "images"
+    ],
+    "ro": [
+     "AI",
+     "modă",
+     "haine",
+     "cămașă",
+     "lux",
+     "model",
+     "portret",
+     "studio",
+     "minimalist",
+     "imagini"
+    ]
+   }
+  },
+  {
+   "id": "tui-egypt",
+   "title": "TUI Egypt",
+   "client": "TUI",
+   "url": "/filmmaker/packages/",
+   "type": "Commercial campaign",
+   "where": [
+    "offer"
+   ],
+   "tags": {
+    "en": [
+     "travel",
+     "tourism",
+     "holiday",
+     "Egypt",
+     "resort",
+     "hotel",
+     "beach",
+     "sea",
+     "pool",
+     "snorkelling",
+     "underwater",
+     "desert",
+     "buggy",
+     "adventure",
+     "family",
+     "couples",
+     "restaurant",
+     "interview",
+     "crew",
+     "hero video",
+     "16:9",
+     "9:16",
+     "1:1",
+     "subtitles"
+    ],
+    "ro": [
+     "călătorii",
+     "turism",
+     "vacanță",
+     "Egipt",
+     "resort",
+     "hotel",
+     "plajă",
+     "mare",
+     "piscină",
+     "snorkeling",
+     "sub apă",
+     "deșert",
+     "aventură",
+     "familie",
+     "cupluri",
+     "restaurant",
+     "interviu",
+     "echipă",
+     "video Hero",
+     "subtitrări"
+    ]
+   }
+  }
+ ]
+}
