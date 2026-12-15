@@ -215,7 +215,6 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .sea .reel div{padding:40px 12px 10px;font-size:15px;font-weight:700}.sea .reel small{margin:0;font-size:13px}
 .sea .x4{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);font-weight:500;line-height:1.3;font-size:clamp(14px,1.9svh,17px)}
 .sea .x4 b{font-size:clamp(44px,min(7vw,10svh),100px);font-weight:800;line-height:.85;letter-spacing:-.05em;flex:none}
-:is(.ga,.gb):has(>video)>:is(.reel,img){visibility:hidden}
 :is(.ga,.gb)>video{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:cover}:is(.ga,.gb)>video.across{width:100%;height:auto}
 :is(.ga,.gb)>.shut{display:block;position:absolute;top:0;right:0;margin:0;min-height:40px;padding:0 16px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-weight:700;cursor:pointer}
 @media(min-width:821px){.monthly{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}.monthly .sea{grid-area:1/2/3/3}}
@@ -242,6 +241,13 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 /* iPhone (Safari) let the stills box grow to the pictures' full size and spill over the text below. Keep it inside its cell. */
 .stills{min-width:0;min-height:0;overflow:hidden}.stills img{min-width:0;min-height:0}
 .camp>*,.sea :is(.ga,.gb)>*{min-width:0;min-height:0}
+
+/* Season: a video plays in its own tile; the pictures around it stay. */
+.ga>video,.gb>video{position:relative;inset:auto;margin:0;width:100%;height:100%;min-height:0;max-width:none;aspect-ratio:auto!important;object-fit:cover;background:#000}
+.ga>video{grid-area:1/1/3/2}.gb>video{grid-area:1/1/2/-1;aspect-ratio:16/9!important;height:auto}
+:is(.ga,.gb)>.reel[hidden]{display:none}
+.ga>.shut{grid-area:1/1/2/2}.gb>.shut{grid-area:1/1/2/-1}
+:is(.ga,.gb)>.shut{position:relative;align-self:start;justify-self:end;z-index:1}
 </style></head><body>
 <header><div class="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 938" role="img" aria-label="Bogdan Pascal logo"><path fill="#11130f" fill-rule="evenodd" d="M371,472 364,469 253,533 325,575 332,582 336,590 336,606 332,614 322,623 169,711 169,840 381,718 399,705 416,688 430,668 440,647 447,621 448,583 444,561 433,533 417,509 398,490ZM1,194 1,365 8,384 21,399 139,468 251,404 248,401 113,324 112,258Z"/><path fill="#6b7064" fill-rule="evenodd" d="M1,0 1,106 4,117 12,131 22,141 322,314 332,323 337,336 336,347 332,355 322,364 28,533 21,538 8,553 1,572 1,937 88,887 100,876 108,863 112,849 112,614 371,465 393,451 406,440 417,428 433,404 444,376 448,354 447,316 438,285 430,269 420,254 394,228 381,219Z"/></svg>Bogdan Pascal</div>
 <div class="lang" role="group" aria-label="Language"><button id="l-en" type="button" aria-pressed="true" aria-label="English"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#012169" d="M0 0h60v40H0z"/><path d="M0 0l60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0l60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0v40M0 20h60" stroke="#fff" stroke-width="13"/><path d="M30 0v40M0 20h60" stroke="#c8102e" stroke-width="8"/></svg>EN</button><button id="l-ro" type="button" aria-pressed="false" aria-label="Română"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#002b7f" d="M0 0h20v40H0z"/><path fill="#fcd116" d="M20 0h20v40H20z"/><path fill="#ce1126" d="M40 0h20v40H40z"/></svg>RO</button></div></header>
