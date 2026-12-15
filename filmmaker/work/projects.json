@@ -2578,10 +2578,10 @@
    "id": "tui-egypt",
    "title": "TUI Egypt",
    "client": "TUI",
-   "url": "/filmmaker/packages/",
+   "url": "/filmmaker/work/tui-egypt/",
    "type": "Commercial campaign",
    "where": [
-    "offer"
+    "work", "offer"
    ],
    "tags": {
     "en": [
