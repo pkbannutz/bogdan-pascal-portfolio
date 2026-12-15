@@ -328,7 +328,8 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .kit .shut{position:absolute;top:clamp(6px,.8vw,10px);left:clamp(6px,.8vw,10px);right:clamp(6px,.8vw,10px);min-height:0;height:22px;padding:0 8px;font-size:12px;z-index:2}
 .box:has(.shut)>.bl{visibility:hidden}
 /* A playing video gets the whole gallery, in its own shape; the other boxes step aside until it closes. */
-.kit:has(video.play){grid-template-columns:minmax(0,1fr)}
+.kit.kit:has(video.play){grid-template-columns:minmax(0,1fr)}
+.kit>.box>video.play{min-height:0!important;outline-offset:-3px}
 .kit:has(video.play)>.box:not(:has(video.play)){display:none}
 .kit:has(video.play)>.box{grid-template-rows:auto}
 .kit .row:has(video.play){grid-template-columns:minmax(0,1fr)}
