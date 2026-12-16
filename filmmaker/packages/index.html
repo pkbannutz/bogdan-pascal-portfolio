@@ -431,6 +431,12 @@ header{position:sticky;top:0;z-index:10;height:var(--bar);padding-block:0;backgr
 header{gap:16px}.me,.lang{flex:none}
 .now{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1.25;font-size:clamp(14px,1.25vw,17px)}
 .now i{font-style:normal;font-weight:700}
+/* Its letters bump one after another, my half with a lime flash */
+.now .c{display:inline-block;transform-origin:50% 100%;animation:hop 4.8s calc(var(--n)*42ms) infinite}.now i .c{animation-name:hop2}
+@keyframes hop{0%,9%,to{transform:none}4%{transform:translateY(-2.5px)}}
+@keyframes hop2{0%,11%,to{transform:none;background:#d7ff3a00}4%{transform:translateY(-4px) scale(1.09);background:var(--lime)}8%{transform:translateY(.5px) scale(.985,.97);background:var(--lime)}}
+@media(prefers-reduced-motion:reduce){.now .c{animation:none}}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-width:699px){.now{text-align:center;font-size:12.5px;line-height:1.2}.nm{display:none}.now i{display:block}}
 @media(max-width:600px){.lang button{font-size:0;gap:0;padding:0 9px}.lang svg{width:24px;height:16px}}
 @media(max-width:360px){.lang button{padding:0 6px}.now{font-size:11.5px}}
@@ -601,4 +607,12 @@ const onePage=()=>{const root=document.documentElement,packs=[...document.queryS
 onePage();let wait;addEventListener('resize',()=>{clearTimeout(wait);wait=setTimeout(onePage,120)});
 addEventListener('hashchange',()=>requestAnimationFrame(onePage));document.fonts&&document.fonts.ready.then(onePage);
 for(const b of document.querySelectorAll('[id^="l-"]'))b.addEventListener('click',()=>requestAnimationFrame(onePage));
+/* Top line: one span per letter for the bump; screen readers get the plain sentence */
+for(const t of document.querySelectorAll('.say>span')){
+  const full=t.textContent;let n=0;
+  const cut=e=>{for(const k of [...e.childNodes]){if(k.nodeType===1){cut(k);continue}
+    k.replaceWith(...[...k.data].map(ch=>{n++;if(ch===' ')return ch;const c=document.createElement('span');c.className='c';c.style.setProperty('--n',n);c.textContent=ch;return c}))}};
+  cut(t);
+  const show=document.createElement('span'),say=document.createElement('span');show.setAttribute('aria-hidden','true');show.append(...t.childNodes);say.className='vh';say.textContent=full;t.append(show,say);
+}
 </script></body></html>
