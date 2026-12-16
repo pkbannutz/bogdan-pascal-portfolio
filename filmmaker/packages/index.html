@@ -446,6 +446,9 @@ html.sizing .pack .sets>.sets.off{display:grid}
 /* Spotlight: two examples, same layout. A .slot waits for a video or image. */
 @media(min-width:700px){.pack.band.trial>.sets{width:min(100%,calc((100svh - 226px - var(--bar))*1.13))}}
 .kit .row>.slot{aspect-ratio:9/16;display:grid;place-items:center;padding:6px;border:1.5px dashed currentColor;opacity:.45;font-size:clamp(10.5px,1vw,13px);font-weight:600;line-height:1.2;text-align:center}
+/* Original: 10 images in two rows of 5 */
+@media(min-width:700px){.pack.band.original .kit{width:min(100%,calc((100svh - 190px - var(--bar))*1.13))}.pack.original .row.r10{grid-template-columns:repeat(5,minmax(0,1fr))}.pack.original .row.r10 img{aspect-ratio:4/5;height:auto}}
+@media(min-width:700px) and (max-aspect-ratio:1/1){.pack.original .row.r10 img{aspect-ratio:9/16}}
 /* Season: one example, video on top and its images under it, edge to edge */
 @media(min-width:700px){.pack.monthly .sea{width:min(100%,calc((100svh - 250px - var(--bar))*1.12))}.pack.monthly .sea .kit.wide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
 .pack.monthly .sea .kit.wide>.box{grid-row:auto;grid-template-rows:auto}.pack.monthly .sea .kit.wide>.box>.reel{aspect-ratio:16/9;height:auto}.pack.monthly .sea .row.r4 img{aspect-ratio:3/4;height:auto}}
