@@ -483,6 +483,8 @@ html:lang(en) .pack.monthly .head h2>span[lang=en],html:lang(ro) .pack.monthly .
 /* Season: one example, video on top and its images under it, edge to edge */
 @media(min-width:700px){.pack.monthly .sea{width:min(100%,calc((100svh - 250px - var(--bar))*1.12))}.pack.monthly .sea .kit.wide{grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
 .pack.monthly .sea .kit.wide>.box{grid-row:auto;grid-template-rows:auto}.pack.monthly .sea .kit.wide>.box>.reel{aspect-ratio:16/9;height:auto}.pack.monthly .sea .row.r4 img{aspect-ratio:3/4;height:auto}}
+/* Season, from tablets up: the film plays exactly where its cover was, so the images under it stay. */
+@media(min-width:700px){.pack.monthly .sea .kit.wide:has(:is(video,iframe).play)>.box:not(:has(:is(video,iframe).play)){display:grid}}
 /* Season: one week in a box, times 4 */
 .wkb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(10px,1.2vw,18px)}
 .wkb .in{border:2px solid var(--ink);padding-top:clamp(6px,1.2svh,12px)}
