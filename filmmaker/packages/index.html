@@ -72,7 +72,7 @@ footer a{padding:10px 0}
 .show>video{display:block;width:100%;height:0;min-height:100%;object-fit:cover}.show .reel[hidden]{display:none}
 /* A playing video fills its frame, so no bars show. */
 .play{cursor:pointer}
-.pack h2 em i{font-style:normal;font-size:max(13.5px,.62em);font-weight:500;letter-spacing:0;color:var(--soft)}@media(min-width:700px){.pack h2 em i{font-size:clamp(12px,.42em,17px)}}
+.pack h2 em i{font-style:normal;font-size:max(13.5px,.62em);font-weight:500;letter-spacing:0;color:var(--soft)}@media(min-width:700px){.pack h2 em i{font-size:clamp(14px,.42em,17px)}}
 /* Time left in the playing video: the green bar starts full and runs down to nothing. */
 .reels,.show{position:relative}.left{position:absolute;height:7px;background:#0008;pointer-events:none;overflow:hidden}.left i{display:block;height:100%;background:var(--lime);transform-origin:0 50%}
 /* While a small cover at the top plays, its video takes the large spot and the first cover moves to the side. */
@@ -117,8 +117,8 @@ header{height:64px;padding-block:0}.lang button{height:40px}
 .pack h2{font-size:clamp(28px,min(8vw,5.6svh),54px)}.pack .price{font-size:clamp(42px,min(11vw,7svh),76px)}
 .trial .body{display:contents}.trial .show{order:2}.trial ul{order:3}
 .trial .show{width:min(100%,41svh);grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 8px}.trial .side{display:contents}
-.trial .show .reel,.trial .show>video{grid-area:1/1/3/2}.trial .show .reel{aspect-ratio:5/6.2}.trial .show .reel div{font-size:12.5px;line-height:1.2;padding:32px 8px 8px}.trial .show .reel small{font-size:12px;margin-top:2px}.trial .show .reel svg{width:40px;top:34%}
-.trial .side p{font-size:13px}.trial .side p:nth-of-type(2){display:none}
+.trial .show .reel,.trial .show>video{grid-area:1/1/3/2}.trial .show .reel{aspect-ratio:5/6.2}.trial .show .reel div{font-size:14.5px;line-height:1.2;padding:32px 8px 8px}.trial .show .reel small{font-size:14px;margin-top:2px}.trial .show .reel svg{width:40px;top:34%}
+.trial .side p{font-size:15px}.trial .side p:nth-of-type(2){display:none}
 .trial .shots{gap:5px}.trial .shots video{height:100%;aspect-ratio:auto;min-height:0}
 .trial .imgs{grid-column:1/-1;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.trial .imgs div{grid-column:auto}.trial .imgs img{aspect-ratio:1.2}
 /* On phones a playing video takes all the room under the price, in its own shape. */
@@ -135,7 +135,7 @@ header{height:64px;padding-block:0}.lang button{height:40px}
 .pack li,.pack .head>p:last-child:not(.per){font-size:clamp(14px,2.05svh,17px);line-height:1.34}.pack li{padding:clamp(5px,.95svh,12px) 0}
 .monthly .eg{display:none}
 .film b,.film i{width:20px}.film b::after{left:7px;top:12px;border-width:5px;border-left-width:8px}.film b:first-child{width:58px}.film b:first-child::after{left:25px;top:11px;border-width:5px;border-left-width:9px}
-.week p{font-size:12px}.pack .key{font-size:13px;margin-top:6px}
+.week p{font-size:12px}.pack .key{font-size:15px;margin-top:6px}
 }
 @media(max-width:699px){.monthly{gap:clamp(8px,1.2svh,16px);padding-block:clamp(10px,1.8svh,32px)}.monthly .body{gap:clamp(6px,1.2svh,16px)}.monthly .total{font-size:clamp(16px,4.3vw,24px)}.monthly li{padding:clamp(4px,.75svh,9px) 0}}
 @media(max-width:480px) and (max-height:699px){.monthly .weeks{display:none}}
@@ -173,12 +173,12 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 }
 @media(max-width:699px){
 .campaign{gap:clamp(6px,1.2svh,20px);padding-block:clamp(8px,1.6svh,40px)}.campaign .body{display:contents}.camp{order:2;width:min(100%,calc(32svh*1.53))}.camp:has(>video){width:100%}.campaign ul{order:3}
-.camp .reel div{font-size:12.5px;padding:24px 7px 6px}.camp .reel small{font-size:12px;margin-top:0}.camp .reel svg,.camp .reel:not(:first-child) svg{width:30px;top:6px;right:6px}
+.camp .reel div{font-size:14.5px;padding:24px 7px 6px}.camp .reel small{font-size:14px;margin-top:0}.camp .reel svg,.camp .reel:not(:first-child) svg{width:30px;top:6px;right:6px}
 .campaign:has(.camp>video) ul{display:none}.camp:has(>video){aspect-ratio:auto;height:calc(100svh - 330px);margin-bottom:52px}.camp:has(>.across){height:auto;aspect-ratio:16/9}
 .camp>.shut{top:auto;bottom:-52px;right:auto;left:50%;transform:translateX(-50%);min-height:44px;padding:0 28px}
 }
 @media(min-width:700px) and (max-width:1100px){.teaser li{font-size:13.5px;padding:4px 0}.teaser .head>p:last-child{font-size:14px}.teaser .price{font-size:clamp(36px,7svh,52px)}.teaser{row-gap:12px}}
-@media(max-width:480px){.monthly li,.teaser li{line-height:1.28}}@media(max-width:480px) and (max-height:600px){.teaser,.monthly{gap:6px;padding-block:8px}.teaser li,.monthly li{font-size:13px;line-height:1.22;padding:3px 0}.monthly .key{display:none}}
+@media(max-width:480px){.monthly li,.teaser li{line-height:1.28}}@media(max-width:480px) and (max-height:600px){.teaser,.monthly{gap:6px;padding-block:8px}.teaser li,.monthly li{font-size:15px;line-height:1.22;padding:3px 0}.monthly .key{display:none}}
 /* Original: the Hero video, three continuous shots and ten images, all 9:16. */
 .original .camp{aspect-ratio:1.33;grid-template:minmax(0,593fr) minmax(0,711fr)/minmax(0,11fr) repeat(3,minmax(0,5fr))}
 .original .camp .reel:nth-of-type(1){grid-area:1/1/3/2}.clip{grid-row:1;min-width:0;min-height:0;overflow:hidden}.clip video{display:block;width:100%;height:100%;object-fit:cover}
@@ -193,9 +193,9 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .campaign .st,.campaign .fine{display:block}.campaign .fine{font-style:italic}
 .wk .x4{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);margin-top:clamp(6px,1.6svh,18px);font-weight:500;line-height:1.3}
 .wk .x4 b{font-size:clamp(56px,min(7vw,12svh),120px);font-weight:800;line-height:.85;letter-spacing:-.05em;flex:none}
-@media(min-width:700px){.monthly li{font-size:clamp(13.5px,1.85svh,16px);line-height:1.38;padding:clamp(4px,.9svh,10px) 0}.monthly .body{gap:clamp(8px,1.6svh,18px)}}
+@media(min-width:700px){.monthly li{font-size:clamp(15.5px,1.85svh,16px);line-height:1.38;padding:clamp(4px,.9svh,10px) 0}.monthly .body{gap:clamp(8px,1.6svh,18px)}}
 @media(min-width:700px) and (max-height:760px){.wk .x4 b{font-size:clamp(48px,9svh,72px)}.monthly .wk .imgs img{aspect-ratio:9/14}}
-@media(max-width:699px){.monthly .wk{grid-template-columns:min(22vw,14svh) minmax(0,1fr);gap:6px 8px}.monthly .wk .reel span{display:none}.monthly .wk .side>p:first-child{display:none}.monthly .wk .reel div{font-size:12.5px;line-height:1.2;padding:32px 8px 8px}.monthly .wk .reel small{font-size:12px;margin-top:2px}.monthly .wk .reel svg{width:40px;top:34%}.monthly .wk .side{margin-top:0;gap:6px}.monthly .wk .side p{font-size:13px}.monthly .wk .imgs{gap:4px}.monthly .wk .x4{margin-top:2px;gap:8px}.monthly .wk .x4 b{font-size:40px}.monthly .wk .reel div{padding:24px 6px 6px}.monthly .wk .reel small{font-size:11px}.monthly .wk .reel svg{width:32px;top:38%}}
+@media(max-width:699px){.monthly .wk{grid-template-columns:min(22vw,14svh) minmax(0,1fr);gap:6px 8px}.monthly .wk .reel span{display:none}.monthly .wk .side>p:first-child{display:none}.monthly .wk .reel div{font-size:14.5px;line-height:1.2;padding:32px 8px 8px}.monthly .wk .reel small{font-size:14px;margin-top:2px}.monthly .wk .reel svg{width:40px;top:34%}.monthly .wk .side{margin-top:0;gap:6px}.monthly .wk .side p{font-size:15px}.monthly .wk .imgs{gap:4px}.monthly .wk .x4{margin-top:2px;gap:8px}.monthly .wk .x4 b{font-size:40px}.monthly .wk .reel div{padding:24px 6px 6px}.monthly .wk .reel small{font-size:13px}.monthly .wk .reel svg{width:32px;top:38%}}
 @media(max-width:699px) and (max-height:760px){.monthly .wk .imgs{display:none}.monthly .wk .reel img{object-position:50% 12%}.monthly .wk{grid-template-columns:22vw minmax(0,1fr);align-items:center}.monthly .wk .reel{aspect-ratio:1}.monthly .wk .reel svg{top:50%}.monthly .wk .reel div{padding:18px 5px 4px}}
 @media(max-width:699px){.monthly:has(.wk>video) :is(ul,.side,.eg){display:none}.monthly .wk:has(>video){display:block}.monthly .wk>video{height:calc(100svh - 312px);min-height:0;width:auto;max-width:100%;aspect-ratio:9/16;margin:auto}}
 @media(max-width:699px) and (min-height:761px){.monthly .wk>video{height:calc(100svh - 372px)}}
@@ -204,7 +204,7 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 @media(min-width:700px){.monthly{grid-template:auto 1fr/minmax(0,1fr) minmax(0,1.4fr);column-gap:clamp(28px,4vw,64px)}.monthly .body{align-self:start}.monthly .wk{grid-area:1/2/3/3;width:min(100%,calc((100svh - 90px)*1.2));justify-self:end;align-self:center;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.monthly .wk .imgs{grid-template-columns:repeat(3,minmax(0,1fr))}.monthly .wk .x4{grid-column:auto}.monthly .wk .reel{aspect-ratio:9/16;min-height:0}.monthly .wk .side{align-content:center}}
 @media(max-width:699px){.monthly .body{display:contents}.monthly .wk{order:2}.monthly ul{order:3}}
 .x4t{display:none}
-@media(min-width:700px){.monthly .wk .imgs .x4t{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(8px,1vw,14px);background:var(--ink);color:var(--lime);font-size:clamp(12px,1.7svh,15px);line-height:1.3;aspect-ratio:9/16}.monthly .wk .x4t b{font-size:clamp(44px,8svh,80px);font-weight:800;line-height:.85;letter-spacing:-.05em}.monthly .wk .x4t strong{color:var(--lime)}.monthly .wk .side>.x4{display:none}.monthly .wk .imgs img{aspect-ratio:9/16}}
+@media(min-width:700px){.monthly .wk .imgs .x4t{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:clamp(8px,1vw,14px);background:var(--ink);color:var(--lime);font-size:clamp(14px,1.7svh,15px);line-height:1.3;aspect-ratio:9/16}.monthly .wk .x4t b{font-size:clamp(44px,8svh,80px);font-weight:800;line-height:.85;letter-spacing:-.05em}.monthly .wk .x4t strong{color:var(--lime)}.monthly .wk .side>.x4{display:none}.monthly .wk .imgs img{aspect-ratio:9/16}}
 /* Season: two examples of one week, one under the other, each as big as the other packages' examples. With a model: the 9:16 video two rows tall, 4 images in a 2 by 2 grid beside it. Without: the 16:9 video across, 4 images under it. */
 .sea{display:grid;gap:clamp(18px,3svh,36px)}
 .wl{font-size:clamp(14px,1.9svh,17px);font-weight:500;line-height:1.25;margin-bottom:8px}.wl b{font-weight:700;white-space:nowrap}
@@ -212,14 +212,14 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .ga{grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr))}.ga .reel{grid-row:1/3;aspect-ratio:auto;min-height:0}
 .gb{grid-template-columns:repeat(4,minmax(0,1fr))}.gb .reel{grid-column:1/-1;aspect-ratio:16/9}
 .sea .reel img{position:absolute;inset:0}.ga>img,.gb>img{display:block;width:100%;aspect-ratio:9/16;height:auto;object-fit:cover;background:#ddd}
-.sea .reel div{padding:40px 12px 10px;font-size:15px;font-weight:700}.sea .reel small{margin:0;font-size:13px}
+.sea .reel div{padding:40px 12px 10px;font-size:15px;font-weight:700}.sea .reel small{margin:0;font-size:15px}
 .sea .x4{display:flex;align-items:center;gap:clamp(10px,1.4vw,18px);font-weight:500;line-height:1.3;font-size:clamp(14px,1.9svh,17px)}
 .sea .x4 b{font-size:clamp(44px,min(7vw,10svh),100px);font-weight:800;line-height:.85;letter-spacing:-.05em;flex:none}
 :is(.ga,.gb)>video{position:absolute;inset:0;margin:auto;height:100%;width:auto;max-width:100%;object-fit:cover}:is(.ga,.gb)>video.across{width:100%;height:auto}
 :is(.ga,.gb)>.shut{display:block;position:absolute;top:0;right:0;margin:0;min-height:40px;padding:0 16px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-weight:700;cursor:pointer}
 @media(min-width:700px){.monthly{grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:start}.monthly .sea{grid-area:1/2/3/3}}
-@media(max-width:699px){.monthly .sea{order:2}.sea .reel div{padding:26px 6px 5px;font-size:12px}.sea .reel small{font-size:11px}.sea .x4 b{font-size:40px}.sea .x4{font-size:13px}}
-@media(max-width:480px) and (min-height:601px){.monthly li{font-size:13.5px;line-height:1.3;padding:4px 0}}
+@media(max-width:699px){.monthly .sea{order:2}.sea .reel div{padding:26px 6px 5px;font-size:14px}.sea .reel small{font-size:13px}.sea .x4 b{font-size:40px}.sea .x4{font-size:13px}}
+@media(max-width:480px) and (min-height:601px){.monthly li{font-size:15.5px;line-height:1.3;padding:4px 0}}
 @media(min-width:600px) and (max-width:699px){.monthly li{font-size:15px;padding:6px 0}}
 
 /* Name and price on one row, then who or how often it's for, then what you get. */
@@ -254,7 +254,7 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .prem>*{min-width:0;min-height:0}
 .prem .reel{aspect-ratio:auto}.prem .p1{grid-area:1/1;aspect-ratio:16/9}.prem .p2{grid-area:1/2}.prem .p3{grid-area:1/3}
 .prem .reel img{position:absolute;inset:0}
-.prem .reel div{padding:30px 10px 8px;font-size:14px;font-weight:700}.prem .reel small{margin:0;font-size:12px}
+.prem .reel div{padding:30px 10px 8px;font-size:14px;font-weight:700}.prem .reel small{margin:0;font-size:14px}
 .prem .p2 div,.prem .p3 div{font-size:12px;padding:24px 6px 6px}
 .prem .p2 svg,.prem .p3 svg{width:30px;top:6px;right:6px}
 .pst{grid-area:2/1/3/-1;display:grid;gap:inherit;grid-template-columns:repeat(3,minmax(0,1fr));overflow:hidden}
@@ -291,7 +291,7 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .kit{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:clamp(8px,1vw,14px);align-items:start}
 .box{position:relative;display:grid;gap:clamp(6px,.8vw,10px);padding:clamp(6px,.8vw,10px);border:1px solid #11130f33;min-width:0}
 .box.all{grid-column:1/-1}
-.bl{margin:0;font-size:clamp(12px,1.1vw,14px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bl{margin:0;font-size:clamp(14px,1.1vw,14px);font-weight:700;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .row{display:grid;gap:clamp(5px,.7vw,10px)}
 .r3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .r5{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -301,11 +301,11 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .kit .reel div{padding:30px 8px 8px}
 .kit .reel svg{width:clamp(30px,3vw,44px);top:8px;right:8px}
 .kit .reel[hidden]{display:none}
-.kit .shut{display:block;margin:0;min-height:36px;padding:0 14px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.kit .shut{display:block;margin:0;min-height:36px;padding:0 14px;border:0;background:var(--ink);color:var(--paper);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
 @media(min-width:700px){.trial .kit{grid-area:1/2/3/3;width:min(100%,calc((100svh - 120px)*1.12));justify-self:end;align-self:center}}
 .kit{align-items:stretch}.kit>.box:first-child{grid-template-rows:auto minmax(0,1fr)}
 .kit>.box:first-child>.reel,.kit>.box:first-child>:is(video,iframe).play{aspect-ratio:auto;height:100%;min-height:0}
-@media(max-width:699px){.trial .kit{order:2;grid-template-columns:minmax(0,1.15fr) minmax(0,3fr)}.kit .bl{font-size:11.5px}}
+@media(max-width:699px){.trial .kit{order:2;grid-template-columns:minmax(0,1.15fr) minmax(0,3fr)}.kit .bl{font-size:13.5px}}
 
 /* Every package shows its parts the same way: each part in its own named box. */
 .r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r4{grid-template-columns:repeat(4,minmax(0,1fr))}.r10{grid-template-columns:repeat(10,minmax(0,1fr))}
@@ -323,7 +323,7 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .row .reel img{height:100%;aspect-ratio:auto}
 .dark .box{border-color:#f4f3ec40}
 .kit .left{position:absolute}
-.kit .shut{position:absolute;top:clamp(6px,.8vw,10px);left:clamp(6px,.8vw,10px);right:clamp(6px,.8vw,10px);min-height:0;height:22px;padding:0 8px;font-size:12px;z-index:2}
+.kit .shut{position:absolute;top:clamp(6px,.8vw,10px);left:clamp(6px,.8vw,10px);right:clamp(6px,.8vw,10px);min-height:0;height:22px;padding:0 8px;font-size:14px;z-index:2}
 .box:has(.shut)>.bl{visibility:hidden}
 /* A playing video gets the whole gallery, in its own shape; the other boxes step aside until it closes. */
 .kit.kit:has(:is(video,iframe).play){grid-template-columns:minmax(0,1fr)}
@@ -343,22 +343,22 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 @media(max-width:699px){
 .pack .kit{order:2}
 .r10{grid-template-columns:repeat(5,minmax(0,1fr))}
-.kit .bl{font-size:11.5px}
+.kit .bl{font-size:13.5px}
 .kit .reel div{padding:20px 6px 6px}
-.kit .reel small{font-size:11px}
+.kit .reel small{font-size:13px}
 .kit .reel svg{width:26px;top:5px;right:5px}
 .kit :is(video,iframe).play{height:calc(100svh - 280px - var(--bar))!important}}
 
 /* How much is real: a box right after the price, and a small tag on every video box. */
 .teaser,.trial,.monthly,.original{--ai:"100% AI";--ai1:"AI"}.dark,.story{--ai:"80% real\A 20% AI";--ai1:"80% real, 20% AI"}.campaign:not(.original){--ai:"95% real\A 5% AI";--ai1:"95% real, 5% AI"}
 .pack .head{grid-template-columns:auto auto minmax(0,1fr)}
-.pack .head::after{content:var(--ai);grid-area:1/3;align-self:center;justify-self:start;white-space:pre;text-align:center;border:2px solid currentColor;padding:4px 7px;font-size:12px;font-weight:700;line-height:1.15;letter-spacing:.01em}
-.kit>.box:has(video,.reel)>.bl::after{content:var(--ai1);display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 5px;border:1.5px solid currentColor;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
-@media(max-width:480px){.pack .head::after{font-size:11px;padding:4px 6px}}
+.pack .head::after{content:var(--ai);grid-area:1/3;align-self:center;justify-self:start;white-space:pre;text-align:center;border:2px solid currentColor;padding:4px 7px;font-size:14px;font-weight:700;line-height:1.15;letter-spacing:.01em}
+.kit>.box:has(video,.reel)>.bl::after{content:var(--ai1);display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 5px;border:1.5px solid currentColor;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
+@media(max-width:480px){.pack .head::after{font-size:13px;padding:4px 6px}}
 /* Single shot videos: the note beside the count may take two lines. */
 .pack h2 em.one{display:flex;align-items:center}
 .pack h2 em.one b{flex:none;margin-right:calc(.08em + .16em)}
-.pack h2 em.one i{flex:0 1 auto;min-width:0;margin-left:.5em;font-size:clamp(12px,.42em,14.5px);white-space:normal;line-height:1.2;text-wrap:balance}
+.pack h2 em.one i{flex:0 1 auto;min-width:0;margin-left:.5em;font-size:clamp(14px,.42em,14.5px);white-space:normal;line-height:1.2;text-wrap:balance}
 /* What the price covers, right under what you get. */
 .pack h2 em.inc{white-space:normal;margin-top:clamp(6px,1.2svh,12px);font-size:clamp(14px,2.2svh,17px);line-height:1.35;letter-spacing:0;text-wrap:balance}
 .pack h2 em.inc strong{font-weight:700}
@@ -366,10 +366,10 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .pack .per:has(.deal,.deal4){display:grid;gap:8px}
 .deal,.deal4{display:grid;border:1.5px solid;line-height:1.2}
 .deal{grid-template-columns:repeat(3,minmax(0,1fr))}
-.deal>span{display:grid;gap:3px;align-content:start;min-width:0;padding:8px 8px 9px 9px;font-size:12.5px}
+.deal>span{display:grid;gap:3px;align-content:start;min-width:0;padding:8px 8px 9px 9px;font-size:14.5px}
 .deal>span+span,.deal4>i+i{border-left:1.5px solid}
 .deal b{font-size:22px;line-height:1.05;letter-spacing:-.04em;white-space:nowrap}
-.deal .s{font-size:11.2px;white-space:nowrap;opacity:.75}
+.deal .s{font-size:13.2px;white-space:nowrap;opacity:.75}
 .deal4{grid-template-columns:repeat(4,minmax(0,1fr));font-weight:700}
 .deal4>b{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px;padding:7px 10px;font-size:14px;border-bottom:1.5px solid}
 .deal4>i{padding:7px 4px 8px;text-align:center;font-style:normal;font-size:17px;line-height:1.1;letter-spacing:-.03em;white-space:nowrap}
@@ -377,12 +377,12 @@ strong{font-weight:700}.pack .per,.pack .key,.trial .side p{font-weight:500}
 .dark .deal,.dark .deal>span+span{border-color:#f4f3ec80}
 .dark .deal>span:last-child{background:var(--lime);color:var(--ink)}
 .pack .per:has(.deal,.deal4){container-type:inline-size}
-@container(max-width:333px){.deal>span{padding-inline:5px 3px;font-size:11.5px}.deal b{font-size:19px}.deal .s{font-size:10px;letter-spacing:-.03em}.deal4>b{font-size:12px;padding-inline:7px;letter-spacing:-.02em}.deal4>i{font-size:15px}}
+@container(max-width:333px){.deal>span{padding-inline:5px 3px;font-size:13.5px}.deal b{font-size:19px}.deal .s{font-size:12px;letter-spacing:-.03em}.deal4>b{font-size:14px;padding-inline:7px;letter-spacing:-.02em}.deal4>i{font-size:15px}}
 /* Very narrow columns on small laptops: one deal per row. */
 @container(max-width:272px){.deal{grid-template-columns:minmax(0,1fr)}.deal>span{grid-template-columns:max-content minmax(0,1fr) auto;align-items:baseline;gap:4px;padding:5px 7px}.deal>span+span{border-left:0;border-top:1.5px solid}.deal b{font-size:16px}.deal .s{display:none}.deal strong,.deal .m{white-space:nowrap}.deal .m{min-width:5.9em}}
-@container(max-width:240px){.deal4>b{font-size:11px;padding-inline:5px;gap:4px;letter-spacing:-.03em}}
+@container(max-width:240px){.deal4>b{font-size:13px;padding-inline:5px;gap:4px;letter-spacing:-.03em}}
 /* Fully AI packages: every content box, videos and images, carries the AI tag. Hybrid packages: no tag inside the content boxes, only the box by the price. */
-.teaser .kit>.box>.bl::after,.trial .kit>.box>.bl::after,.monthly .kit>.box>.bl::after,.original .kit>.box>.bl::after{content:var(--ai1);display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 5px;border:1.5px solid currentColor;font-size:10px;font-weight:700;line-height:1.2;white-space:nowrap}
+.teaser .kit>.box>.bl::after,.trial .kit>.box>.bl::after,.monthly .kit>.box>.bl::after,.original .kit>.box>.bl::after{content:var(--ai1);display:inline-block;vertical-align:1px;margin-left:6px;padding:1px 5px;border:1.5px solid currentColor;font-size:12px;font-weight:700;line-height:1.2;white-space:nowrap}
 .dark .kit .bl::after,.story .kit .bl::after,.campaign:not(.original) .kit .bl::after{content:none!important}
 /* Commercial too: name, price and box on one line. */
 .campaign:not(.original) .head>.price{grid-area:1/2}.campaign:not(.original) .head>.per{grid-area:2/1/3/-1}.campaign:not(.original) .head h2>span{grid-area:3/1/4/-1}
@@ -413,7 +413,7 @@ header{position:sticky;top:0;z-index:10;height:var(--bar);padding-block:0;backgr
 .tabs.ex button{padding:6px 10px;text-align:left}
 .tabs.ex button+button{border-left:1.5px solid var(--ink)}
 .tabs.ex small{font-size:12px;font-weight:500}
-@media(min-width:1000px) and (max-height:700px){:is(.story,.campaign:not(.original)) .sets .one small{font-size:12.5px;line-height:1.25}}
+@media(min-width:1000px) and (max-height:700px){:is(.story,.campaign:not(.original)) .sets .one small{font-size:14.5px;line-height:1.25}}
 /* Narrow example boxes: smaller text first, then two rows of two, so the AI box always fits beside the name. */
 :is(.sets,.topic):has(>.tabs.ex){container-type:inline-size}
 @container(max-width:570px){.tabs.ex:has(button:nth-child(3)) button{padding-inline:7px;font-size:12.5px;column-gap:5px}.tabs.ex:has(button:nth-child(3)) .pc{padding-inline:3px;font-size:10.5px}}
@@ -424,7 +424,7 @@ header{position:sticky;top:0;z-index:10;height:var(--bar);padding-block:0;backgr
 @container(max-width:300px){.tabs.ex:has(button:nth-child(3):last-child) button{padding-inline:4px;font-size:10.5px;column-gap:2px}.tabs.ex:has(button:nth-child(3):last-child) .pc{padding-inline:1px;font-size:9px}}
 /* How much of each project is AI */
 .pc{display:inline-block;padding:2px 5px;border:1.5px solid currentColor;font-size:11.5px;letter-spacing:0;font-weight:700;line-height:1.2;white-space:nowrap;vertical-align:1px}
-.one small{display:block;font-size:clamp(13px,1.1vw,15px);font-weight:400;line-height:1.35;margin-top:3px;text-wrap:pretty}
+.one small{display:block;font-size:clamp(15px,1.1vw,15px);font-weight:400;line-height:1.35;margin-top:3px;text-wrap:pretty}
 .one{margin:0;font-size:clamp(17px,1.5vw,20px);font-weight:700;line-height:1.2}
 @media(min-width:700px){.pack.band .body>.sets,.pack.band>.sets{grid-area:1/2/3/3;justify-self:end;align-self:center;width:min(100%,max(500px,calc((100svh - 264px - var(--bar))*var(--r,1.2))))}}
 @media(max-width:699px){.pack>.sets{order:2}}
@@ -488,7 +488,7 @@ html.sizing .pack .sets>.sets.off{display:grid}
 @media(min-width:700px){#com-ex-p3{container-type:inline-size}.series{--h:clamp(12.5cqw,100svh - var(--bar) - 300px - 56.25cqw,26cqw)}
 .series:not(:has(.row .play))>.box>.row{height:var(--h);min-height:0}.series:not(:has(.row .play)) .row .reel{height:100%;aspect-ratio:auto;min-height:0}.series .row .reel img{object-position:50% 30%}.series .row .reel svg{width:22px;top:4px;right:4px}
 .series>.box:last-child>.row{grid-template:none;grid-auto-rows:minmax(0,1fr);grid-template-columns:repeat(auto-fit,minmax(min(40%,max(20%,(var(--h) - 18cqw)*999)),1fr))}}
-@media(min-width:700px) and (max-height:800px){.series .row .reel svg{width:22px;top:4px;right:4px}.series .row .reel div{padding:18px 5px 5px}.series .row .reel small{font-size:10.5px}}
+@media(min-width:700px) and (max-height:800px){.series .row .reel svg{width:22px;top:4px;right:4px}.series .row .reel div{padding:18px 5px 5px}.series .row .reel small{font-size:12.5px}}
 /* Uber: three wide films in one box, the first one big. The files carry black bars, so the 1920/868 shape crops them away. A small film plays in the big spot and the other two stay small under it. */
 .pack .kit.films.films{width:min(100%,calc((100svh - 330px - var(--bar))*1.5))}
 .kit.films>.box.box{grid-row:auto;grid-template:none/repeat(2,minmax(0,1fr))}
@@ -507,7 +507,7 @@ html:lang(en) .pack.monthly .head h2>span[lang=en],html:lang(ro) .pack.monthly .
 .pack.monthly .head .wkb{grid-area:2/1/3/-1}.pack.monthly .head>.per{grid-area:3/1/4/-1}.pack.monthly .head .inc{grid-area:4/1/5/-1;margin:0}.pack.monthly .head>p:last-child:not(.per){grid-area:5/1/6/-1}
 /* Spotlight: two examples, same layout. A .slot waits for a video or image. */
 @media(min-width:700px){.pack.band.trial>.sets{width:min(100%,calc((100svh - 226px - var(--bar))*1.13))}}
-.kit .row>.slot{aspect-ratio:9/16;display:grid;place-items:center;padding:6px;border:1.5px dashed currentColor;opacity:.45;font-size:clamp(10.5px,1vw,13px);font-weight:600;line-height:1.2;text-align:center}
+.kit .row>.slot{aspect-ratio:9/16;display:grid;place-items:center;padding:6px;border:1.5px dashed currentColor;opacity:.45;font-size:clamp(12.5px,1vw,13px);font-weight:600;line-height:1.2;text-align:center}
 /* Original: 10 images in two rows of 5 */
 @media(min-width:700px){.pack.band.original .kit{width:min(100%,calc((100svh - 190px - var(--bar))*1.13))}.pack.original .row.r10{grid-template-columns:repeat(5,minmax(0,1fr))}.pack.original .row.r10 img{aspect-ratio:4/5;height:auto}}
 @media(min-width:700px) and (max-aspect-ratio:1/1){.pack.original .row.r10 img{aspect-ratio:9/16}}
@@ -522,7 +522,7 @@ html:lang(en) .pack.monthly .head h2>span[lang=en],html:lang(ro) .pack.monthly .
 .wkb .in em:not(.ev){padding-inline:12px}
 .pack .wkb em.ev{margin-top:clamp(6px,1.2svh,12px)}
 .pack .wkb em.ev strong{display:block;margin:0;padding:.3em 12px;font-size:clamp(17px,1.5vw,22px);line-height:1.15;letter-spacing:-.01em}
-.wkb .by{text-align:center;font-size:clamp(13px,1.1vw,15px);font-weight:700;letter-spacing:0;line-height:1.1}
+.wkb .by{text-align:center;font-size:clamp(15px,1.1vw,15px);font-weight:700;letter-spacing:0;line-height:1.1}
 .wkb .by b{display:block;font-size:clamp(50px,5.2vw,76px);font-weight:800;line-height:.9;letter-spacing:-.05em;margin-bottom:6px}
 /* Premiere examples */
 /* Teaser: the video leads at its full 9:16 size; the images fill the same height beside it, one wide and two below. */
@@ -556,21 +556,21 @@ main>.alt{padding:14px max(5vw,20px,calc((100vw - 1240px)/2));background:var(--l
 .teaser .head{row-gap:clamp(8px,1.6svh,16px)!important}
 .teaser .why,.teaser .wk{display:grid;gap:clamp(4px,.9svh,8px);min-width:0}
 .teaser .why h3{margin:0;font-size:clamp(17px,min(1.5vw,2.9svh),21px);line-height:1.18;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
-.teaser .why p,.teaser .wk p{margin:0;font-size:clamp(13.5px,2.05svh,16px);line-height:1.36;font-weight:400}
+.teaser .why p,.teaser .wk p{margin:0;font-size:clamp(15.5px,2.05svh,16px);line-height:1.36;font-weight:400}
 .teaser .wk{container-type:inline-size}.teaser .wk .rec{font-weight:700;text-wrap:balance}
-@container(max-width:330px){.days{gap:3px}.days b{font-size:11px}.days .on i{font-size:9px;letter-spacing:-.04em}}@container(max-width:262px){.days>span{height:28px}.days .on i{display:none}}
+@container(max-width:330px){.days{gap:3px}.days b{font-size:13px}.days .on i{font-size:11px;letter-spacing:-.04em}}@container(max-width:262px){.days>span{height:28px}.days .on i{display:none}}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
-.days>span{display:grid;align-content:center;justify-items:center;height:clamp(34px,5svh,44px);font-size:11px;line-height:1.15}
-.days b{font-weight:700}.days i{font-style:normal;font-size:10.5px;letter-spacing:-.02em}
+.days>span{display:grid;align-content:center;justify-items:center;height:clamp(34px,5svh,44px);font-size:13px;line-height:1.15}
+.days b{font-weight:700}.days i{font-style:normal;font-size:12.5px;letter-spacing:-.02em}
 .days .on{background:var(--lime);border:1.5px solid var(--ink)}.days .gap{border:1.5px dashed #11130f66}.days .gap b{opacity:.55}
 .teaser .deal .m{white-space:nowrap;letter-spacing:-.02em}
-@container(max-width:360px){.teaser .deal .m{font-size:11.5px;letter-spacing:-.04em}}@container(max-width:300px){.teaser .deal .m{font-size:10.5px;letter-spacing:-.05em}}
-@container(max-width:272px){.teaser .deal>span{grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:center}.teaser .deal .m,.teaser .deal strong{grid-column:1;font-size:12px;letter-spacing:-.02em}.teaser .deal b{grid-area:1/2/3/3;font-size:20px}}
+@container(max-width:360px){.teaser .deal .m{font-size:13.5px;letter-spacing:-.04em}}@container(max-width:300px){.teaser .deal .m{font-size:12.5px;letter-spacing:-.05em}}
+@container(max-width:272px){.teaser .deal>span{grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:center}.teaser .deal .m,.teaser .deal strong{grid-column:1;font-size:14px;letter-spacing:-.02em}.teaser .deal b{grid-area:1/2/3/3;font-size:20px}}
 /* Every discount is highlighted; on a lime background the colours swap. */
 .deal strong{justify-self:start;background:var(--lime);color:var(--ink);padding:2px 5px 3px;margin-left:-1px;white-space:nowrap}
 .lime .deal>span:not(:last-child) strong,.dark .deal>span:last-child strong{background:var(--ink);color:var(--lime)}
 @container(max-width:360px){.deal strong{padding-inline:3px;letter-spacing:-.03em}}
-@container(max-width:272px){.deal strong{justify-self:end;padding:1px 3px 2px;font-size:11px}.deal .m{min-width:0;letter-spacing:-.02em}.teaser .deal strong{justify-self:start}}
+@container(max-width:272px){.deal strong{justify-self:end;padding:1px 3px 2px;font-size:13px}.deal .m{min-width:0;letter-spacing:-.02em}.teaser .deal strong{justify-self:start}}
 .teaser .deal>span:last-child strong{font-size:1.12em}
 .teaser .body{margin-top:0}.teaser li{padding:clamp(4px,.8svh,7px) 0!important;font-size:clamp(13px,1.85svh,15px)!important;line-height:1.3!important}
 .teaser .why{grid-area:2/1/3/-1}.teaser .head h2>span{grid-area:3/1/4/-1}.teaser .wk{grid-area:4/1/5/-1}.teaser .head>.per{grid-area:5/1/6/-1}
@@ -579,14 +579,14 @@ main>.alt{padding:14px max(5vw,20px,calc((100vw - 1240px)/2));background:var(--l
 .trial .head{row-gap:clamp(6px,1.4svh,14px)!important}
 .trial .why,.trial .wk{display:grid;gap:clamp(4px,.8svh,8px);min-width:0}
 .trial .why h3{margin:0;font-size:clamp(17px,min(1.5vw,2.9svh),21px);line-height:1.18;letter-spacing:-.025em;font-weight:700;text-wrap:balance}
-.trial .why p,.trial .wk p{margin:0;font-size:clamp(13.5px,2svh,16px);line-height:1.34;font-weight:400}
+.trial .why p,.trial .wk p{margin:0;font-size:clamp(15.5px,2svh,16px);line-height:1.34;font-weight:400}
 .trial .wk{container-type:inline-size}.trial .wk .rec{font-weight:700;text-wrap:balance}
 .lime .days .on{background:var(--ink);color:var(--lime)}.lime .days .h{background:var(--paper);color:var(--ink)}
 .trial .deal .m{white-space:nowrap;letter-spacing:-.02em}
-@container(max-width:360px){.trial .deal .m{font-size:11px;letter-spacing:-.05em}}@container(max-width:300px){.trial .deal .m{font-size:10px;letter-spacing:-.06em}}
-@container(max-width:272px){.trial .deal>span{grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:center}.trial .deal .m,.trial .deal strong{grid-column:1;justify-self:start;font-size:12px;letter-spacing:-.02em}.trial .deal b{grid-area:1/2/3/3;font-size:20px}}
-.trial li{padding:clamp(4px,.8svh,7px) 0!important;font-size:clamp(13px,1.85svh,15px)!important;line-height:1.3!important}
-.trial h2 em.inc{font-size:clamp(13px,1.85svh,15px)!important;margin-top:clamp(3px,.7svh,8px)!important;line-height:1.3}
+@container(max-width:360px){.trial .deal .m{font-size:13px;letter-spacing:-.05em}}@container(max-width:300px){.trial .deal .m{font-size:12px;letter-spacing:-.06em}}
+@container(max-width:272px){.trial .deal>span{grid-template-columns:minmax(0,1fr) auto;gap:1px 8px;align-items:center}.trial .deal .m,.trial .deal strong{grid-column:1;justify-self:start;font-size:14px;letter-spacing:-.02em}.trial .deal b{grid-area:1/2/3/3;font-size:20px}}
+.trial li{padding:clamp(4px,.8svh,7px) 0!important;font-size:clamp(15px,1.85svh,15px)!important;line-height:1.3!important}
+.trial h2 em.inc{font-size:clamp(15px,1.85svh,15px)!important;margin-top:clamp(3px,.7svh,8px)!important;line-height:1.3}
 .trial .head>h2>span{line-height:1}
 .trial .why{grid-area:2/1/3/-1}.trial .head h2>span{grid-area:3/1/4/-1}.trial .wk{grid-area:4/1/5/-1}.trial .head>.per{grid-area:5/1/6/-1}
 
@@ -618,13 +618,15 @@ main>.alt{padding:14px max(5vw,20px,calc((100vw - 1240px)/2));background:var(--l
 /* Spotlight text block: clearer hierarchy */
 .trial .why{gap:clamp(6px,1.1svh,10px)!important}
 .trial .why h3{font-size:clamp(17px,min(1.6vw,2.85svh),24px)!important;line-height:1.14!important;letter-spacing:-.03em!important;text-wrap:balance}
-.trial .why p.ad{justify-self:start;margin:0;padding:3px 9px;background:var(--ink);color:var(--lime);font-size:clamp(12.5px,1.75svh,14.5px)!important;font-weight:600;line-height:1.3}
+.trial .why p.ad{justify-self:start;margin:0;padding:3px 9px;background:var(--ink);color:var(--lime);font-size:clamp(14.5px,1.75svh,14.5px)!important;font-weight:600;line-height:1.3}
 .trial .why p:not(.ad){padding-top:clamp(2px,.6svh,6px);text-wrap:pretty}
 .trial .wk p{text-wrap:pretty}
 
 /* Examples take at least half the width in every package (Spotlight keeps its own sizing) */
 @media(min-width:700px){.pack.band:not(.trial) .body>.sets,.pack.band:not(.trial)>.sets{width:min(100%,max(calc((100vw - 2*max(5vw,20px,calc((100vw - 1240px)/2)))*.52),min(100%,max(500px,calc((100svh - 264px - var(--bar))*var(--r,1.2))))))!important}}
 @media(min-width:700px) and (max-width:1100px),(min-width:700px) and (min-height:780px){.pack.original .kit{width:max(min(100%,calc((100svh - 190px - var(--bar))*1.13)),calc((100vw - 2*max(5vw,20px,calc((100vw - 1240px)/2)))*.52))!important}}
+@media(max-width:699px){.deal>span,.deal .m,.deal .s{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;overflow-wrap:anywhere}}
+@media(max-width:380px){.deal{zoom:.95}}
 </style></head><body>
 <header><div class="me"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 938" role="img" aria-label="Bogdan Pascal logo"><path fill="#11130f" fill-rule="evenodd" d="M371,472 364,469 253,533 325,575 332,582 336,590 336,606 332,614 322,623 169,711 169,840 381,718 399,705 416,688 430,668 440,647 447,621 448,583 444,561 433,533 417,509 398,490ZM1,194 1,365 8,384 21,399 139,468 251,404 248,401 113,324 112,258Z"/><path fill="#6b7064" fill-rule="evenodd" d="M1,0 1,106 4,117 12,131 22,141 322,314 332,323 337,336 336,347 332,355 322,364 28,533 21,538 8,553 1,572 1,937 88,887 100,876 108,863 112,849 112,614 371,465 393,451 406,440 417,428 433,404 444,376 448,354 447,316 438,285 430,269 420,254 394,228 381,219Z"/></svg><span class="nm">Bogdan Pascal</span></div>
 <div class="now"><span class="say"><span lang="en">You run the business. <i>I make the content.</i></span><span lang="ro">Tu ai grijă de afacere. <i>Eu fac conținutul.</i></span></span></div>
