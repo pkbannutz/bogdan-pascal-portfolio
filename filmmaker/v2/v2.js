@@ -39,7 +39,7 @@
     const films = {
       geodome: {kind: 'video', url: 'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/geodome-main.mp4'},
       therme: {kind: 'embed', url: 'https://player.vimeo.com/video/1181302232?title=0&byline=0&portrait=0&dnt=1'},
-      dyla: {kind: 'embed', url: 'https://player.vimeo.com/video/1047813220?title=0&byline=0&portrait=0&dnt=1'},
+      dyla: {kind: 'video', url: 'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/dyla-main.mp4'},
       push: {kind: 'video', url: 'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/speedo-push-repeat.mp4'},
       particle: {kind: 'video', url: 'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/particle.mp4'},
       leo: {kind: 'video', url: 'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/leo.mp4'}

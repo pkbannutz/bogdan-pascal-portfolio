@@ -129,7 +129,7 @@
   const films = {
     geodome:{title:'GeoDomeX / Hers by Day, His by Night',poster:'/assets/filmmaker/geodome/t.jpg',type:'video',url:'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/geodome-main.mp4',page:'/filmmaker/work/geodome/'},
     therme:{title:'Therme / BBC StoryWorks',poster:'/assets/filmmaker/therme/t.jpg',type:'vimeo',url:'https://player.vimeo.com/video/1181302232?title=0&byline=0&portrait=0&dnt=1',page:'/filmmaker/work/therme/'},
-    dyla:{title:"Dyla's Atelier / A Designer's Story",poster:'/assets/filmmaker/dyla/t.jpg',type:'vimeo',url:'https://player.vimeo.com/video/1047813220?title=0&byline=0&portrait=0&dnt=1',page:'/filmmaker/work/dyla/'},
+    dyla:{title:"Dyla's Atelier / A Designer's Story",poster:'/assets/filmmaker/dyla/t.jpg',type:'video',url:'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/dyla-main.mp4',page:'/filmmaker/work/dyla/'},
     push:{title:'Speedo / Push. Repeat',poster:'/assets/filmmaker/push/t.jpg',type:'video',url:'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/speedo-push-repeat.mp4',page:'/filmmaker/work/push/'},
     particle:{title:'Particle / For Men',poster:'/assets/filmmaker/particle/t.jpg',type:'video',url:'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/particle.mp4',page:'/filmmaker/work/particle/'},
     leo:{title:'Dear Leo',poster:'/assets/filmmaker/leo/t.jpg',type:'video',url:'https://pub-3547ec32a0d34f27b0847acdf37e296f.r2.dev/leo.mp4',page:'/filmmaker/work/leo/'}
