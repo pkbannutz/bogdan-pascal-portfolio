@@ -473,6 +473,7 @@ html.sizing .pack .sets>.sets.off{display:grid}
 /* Atelier, vertical film: the film leads at its full 9:16 size, the 6 images fill the same height beside it. */
 .pack .kit.upright.upright{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);width:min(100%,calc((100svh - 262px - var(--bar))*1.25))}
 .kit.upright>.box:first-child>:is(.reel,.play){aspect-ratio:9/16;width:100%!important;height:auto!important}
+.kit.upright.upright>.box.box{grid-template-rows:subgrid}
 .upright .row{height:0;min-height:100%;grid-template-rows:repeat(3,minmax(0,1fr))}.upright .row>div{min-height:0}.upright .row img{height:100%;aspect-ratio:auto}
 @media(max-width:699px){.pack .kit.upright.upright{grid-template-columns:minmax(0,1fr);width:100%}.upright .row{height:auto;min-height:0;grid-template:none/repeat(3,minmax(0,1fr))}.upright .row img{height:auto;aspect-ratio:3/4}}
 /* Speedo at 10k: the main film on top, under it three vertical films beside the images. A vertical film opens big, then everything comes back. */
