@@ -171,7 +171,7 @@ function view(frame) {
   const src = t(frame.dataset.video, frame.dataset.videoRo || frame.dataset.video);
   if (!src) return;
   release();
-  const poster = one('img',frame) || one('.hero img');
+  const poster = one('img',frame);
   one('.movieTitle',viewer).textContent = one('.caption',frame)?.innerText || 'Jaz Elite Hotel';
   viewer.showModal();
   const v = document.createElement('video');
@@ -188,5 +188,5 @@ function view(frame) {
   stage.append(v);
   v.play().catch(() => {});
 }
-one('.showreel').onclick = e => view(e.currentTarget);
+
 viewer.onclose = release;
