@@ -13,7 +13,7 @@ i,em,u{font-style:normal;text-decoration:none}
 :focus-visible{outline:3px solid #1974ed;outline-offset:3px}
 .icon{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.75;flex:none;vertical-align:middle}
 header,.me,.lang,header a,.links,.primary,.showreel,.title,.controls,.compact,.menu,.nxt,.nxt b,.jump,.prefer,summary,footer,.reach li,.dialogtitle,.toolbar,.choice,.picker{display:flex;align-items:center}
-header,footer,.hero,.spread,.nxt,.prefer,.band,.story{padding-inline:var(--edge)}
+header,footer,.hero,.spread,.nxt,.prefer,.band,.market{padding-inline:var(--edge)}
 header{position:absolute;inset:0 0 auto;z-index:1;gap:clamp(14px,3vw,54px);color:white;height:88px;font-weight:700}
 header,.showreel{text-shadow:0 1px 6px #0009}
 .me{margin-right:auto;gap:12px;font-size:21px;letter-spacing:-.04em}
@@ -132,16 +132,18 @@ figure.frame img{-webkit-touch-callout:none;user-select:none;pointer-events:none
 .facts{margin-top:36px}
 .facts h3{margin-bottom:8px;font-size:23px;letter-spacing:-.035em}
 .facts p,.market p,.end p{font-size:clamp(18px,1.45vw,22px);max-width:46ch;text-wrap:pretty}
-.story summary{padding-block:26px;font-size:clamp(20px,2vw,30px)}
-.market{align-items:center;padding-block:20px var(--space)}
-.market h2{font-size:clamp(32px,3.2vw,54px);margin:20px 0}
-.market mark{background:var(--lime);font-weight:bold}
+.market{align-items:center;gap:clamp(28px,5vw,88px);padding-block:clamp(42px,4.4vw,82px);grid-template-columns:1.13fr 1fr}
+.ms .p1{font-size:clamp(18px,1.65vw,26px);letter-spacing:-.03em;line-height:1.55;text-wrap:balance}
+.market mark{color:inherit;background:var(--lime);padding:.1em .3em;font-weight:700;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.market h2{font-size:clamp(32px,3.8vw,62px);margin:clamp(16px,1.6vw,28px) 0}
+.ms .p3{font-size:clamp(17px,1.6vw,24px);line-height:1.38;letter-spacing:-.018em;max-width:42ch}
+.stand{position:relative;width:min(100%,560px);justify-self:center}
+.stallToggle{position:absolute;top:0;right:0;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--paper)}
+.stallToggle .icon{width:18px;height:18px}
 .sc{position:relative;aspect-ratio:660/650;width:100%}
 .sc>*{position:absolute;display:block;object-fit:cover}
 .sc>svg{inset:0;width:100%;height:100%;overflow:visible}
 .sc text{font-family:inherit;font-weight:700}
-.market .btn{display:inline-block;margin-top:22px}
-.market .cr{font-size:16px}
 .end,footer{background:var(--ink);color:white}
 .end p{margin-top:24px}
 .btns,.reach{display:grid;gap:10px}
@@ -248,7 +250,12 @@ dialog::backdrop{background:#000b}
  .nxt,.prefer{flex-direction:column;align-items:start;gap:6px;padding-block:20px}
  .nxt b{font-size:21px;justify-content:space-between;width:100%}
  .nxt b span{text-wrap:balance}
- .market{grid-template-columns:1fr}
+ .market{grid-template-columns:1fr;text-align:center;padding-block:36px 26px;gap:24px}
+ .market h2{font-size:clamp(27px,7.8vw,40px);line-height:1.09;letter-spacing:-.045em}
+ .ms .p1{font-size:clamp(16px,4.55vw,21px)}
+ .ms .p3{margin-inline:auto;text-wrap:balance}
+ .stand{max-width:410px}
+ .stallToggle{top:-8px}
  .reach li{flex-wrap:wrap;gap:4px 12px}
  #comparison{padding:0 14px 10px}
  .choice{gap:10px;padding:12px 2px;overflow-wrap:anywhere}
@@ -286,6 +293,7 @@ dialog::backdrop{background:#000b}
 }
 
 @media(max-width:370px){
+ .stallToggle{top:-16px;right:-4px}
  .hero .links{grid-template-columns:1fr}
  .hero .links .primary svg{display:inline}
  .compact .menu{font-size:14px}
