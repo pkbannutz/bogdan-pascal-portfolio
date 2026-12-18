@@ -299,3 +299,6 @@ header{height:var(--bar);position:sticky;top:0;z-index:4;background:var(--paper)
 @media(prefers-reduced-motion:reduce){
  .brandVisual video{display:none}
 }
+
+.frame[data-video$="/offer-tee-shot.mp4"] .picture{overflow:hidden}
+.frame[data-video$="/offer-tee-shot.mp4"] .picture :is(video,img){object-fit:cover;transform:scale(1.03)}
