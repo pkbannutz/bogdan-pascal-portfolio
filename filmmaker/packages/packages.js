@@ -47,6 +47,7 @@ function language(lang) {
     const verb = frame.classList.contains('running') ? t('Pause','Pauză') : t('Play', 'Redă');
     frame.setAttribute('aria-label', verb + ' · ' + text + ' · ' + pos + (lang === 'en' ? ', ' + one('img', frame).alt : ''));
   });
+  all('.previewSound').forEach(button => button.updateLabel());
   all('.gallery').forEach(updatePick);
   updateMenu();
 }
@@ -121,11 +122,16 @@ for (const gallery of all('.gallery')) {
 
 // Short previews are silent and play only when visible. A tap pauses or resumes.
 const previews = new Map();
+const soundButtons = new Map();
 const inView = new Set();
 function syncClips() {
   previews.forEach((video,frame) => {
     if (!inView.has(frame) || document.hidden || viewer.open || comparison.open ||
         frame.dataset.paused === 'yes' || (motion.matches && !frame.dataset.paused)) {
+      if (soundButtons.has(video) && !video.muted) {
+        video.muted = true;
+        soundButtons.get(video).updateLabel();
+      }
       video.pause();
       return;
     }
@@ -140,7 +146,7 @@ const observer = new IntersectionObserver(entries => {
   }
   syncClips();
 }, {threshold:[0,.22]});
-for (const frame of all('.clip')) {
+for (const frame of all('.clip, [data-sound-preview]')) {
   const video = document.createElement('video');
   video.muted = video.defaultMuted = video.loop = video.playsInline = true;
   video.preload = 'none';
@@ -152,6 +158,42 @@ for (const frame of all('.clip')) {
     one('img',frame).hidden = playing || video.currentTime > 0;
     frame.setAttribute('aria-label',(playing ? t('Pause','Pauză') : t('Play','Redă')) + ' · ' + one('.caption',frame).innerText + ' · ' + (all('button.frame',frame.closest('.example')).indexOf(frame) + 1));
   };
+  if (frame.hasAttribute('data-sound-preview')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'previewCard';
+    frame.before(wrapper);
+    wrapper.append(frame);
+    const sound = document.createElement('button');
+    sound.type = 'button';
+    sound.className = 'previewSound';
+    sound.updateLabel = () => {
+      sound.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9h4l5-4v14l-5-4H3z"/>' +
+        (video.muted ? '<path d="m16 9 5 6m0-6-5 6"/>' : '<path d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>') + '</svg>';
+      sound.setAttribute('aria-label', (video.muted ? t('Unmute', 'Pornește sunetul') : t('Mute', 'Oprește sunetul')) + ' · ' + one('.caption',frame).innerText);
+    };
+    sound.onclick = () => {
+      const wasMuted = video.muted;
+      for (const [other, button] of soundButtons) {
+        other.muted = true;
+        button.updateLabel();
+      }
+      video.muted = !wasMuted;
+      frame.dataset.paused = 'no';
+      syncClips();
+      sound.updateLabel();
+    };
+    soundButtons.set(video, sound);
+    sound.updateLabel();
+    wrapper.append(sound);
+    video.onplaying = () => {
+      wrapper.classList.add('previewPlaying');
+      one('img',frame).hidden = true;
+    };
+    video.onpause = () => wrapper.classList.remove('previewPlaying');
+    previews.set(frame,video);
+    observer.observe(frame);
+    continue;
+  }
   video.onplaying = () => state(true);
   video.onpause = () => state(false);
   frame.onclick = () => {
