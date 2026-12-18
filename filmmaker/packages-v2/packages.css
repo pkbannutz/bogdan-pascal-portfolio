@@ -366,3 +366,6 @@ header{height:var(--bar);position:sticky;top:0;z-index:4;background:var(--paper)
 .catalogue .pair figure+figure figcaption{right:8px}
 .catalogue .catPause{bottom:6px;right:6px;width:36px;height:36px}
 }
+
+.catalogue .samples + .samples{margin-top:clamp(24px,3vw,48px);padding-top:clamp(24px,3vw,48px);border-top:1px solid var(--line)}
+.catalogue .wood figure:last-of-type{aspect-ratio:3/4;align-self:center}
