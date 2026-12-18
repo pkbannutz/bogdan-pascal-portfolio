@@ -25,16 +25,8 @@ function updatePick(gallery) {
   const pick = one('.picker > span[lang=' + page.lang + '] > select',gallery);
   if (pick) one('.selected',gallery).textContent = pick.selectedOptions[0].textContent;
 }
-const stallToggle = one('.stallToggle');
-let stallPaused = motion.matches;
-function labelStall() {
-  stallToggle.setAttribute('aria-label', stallPaused
-    ? t('Play previews', 'Pornește clipurile')
-    : t('Pause previews', 'Pune clipurile pe pauză'));
-}
 function language(lang) {
   page.lang = lang;
-  labelStall();
   document.title = t('Content packages', 'Pachete de conținut') + ' | Bogdan Pascal';
   for (const id of ['en', 'ro']) one('#l-' + id).setAttribute('aria-pressed', id === lang);
   label('.lang', 'Language', 'Limba');
@@ -165,23 +157,7 @@ for (const frame of all('.clip')) {
   previews.set(frame,video);
   observer.observe(frame);
 }
-for (const video of all('.sc video')) {
-  video.dataset.src = video.getAttribute('src');
-  video.removeAttribute('src');
-  video.muted = true;
-  previews.set(video,video);
-  observer.observe(video);
-}
-function toggleStall(paused) {
-  stallPaused = paused;
-  labelStall();
-  one('path',stallToggle).setAttribute('d', paused ? 'M8 5l10 7-10 7Z' : 'M8 5v14M16 5v14');
-  for (const video of all('.sc video')) video.dataset.paused = paused ? 'yes' : 'no';
-  syncClips();
-}
-stallToggle.onclick = () => toggleStall(!stallPaused);
-motion.addEventListener('change',() => toggleStall(motion.matches));
-toggleStall(stallPaused);
+motion.addEventListener('change',syncClips);
 document.addEventListener('visibilitychange',syncClips);
 for (const d of [viewer,comparison]) new MutationObserver(syncClips).observe(d,{attributes:true,attributeFilter:['open']});
 
