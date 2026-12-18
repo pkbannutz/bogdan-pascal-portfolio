@@ -48,7 +48,7 @@ function language(lang) {
 }
 function updatePinned() {
   const y = one('.title',panels[current]).getBoundingClientRect().bottom;
-  one('.menu').classList.toggle('pinned',y < one('.switch').offsetHeight);
+  one('.menu').classList.toggle('pinned',y < one('.switch').getBoundingClientRect().bottom);
 }
 addEventListener('scroll',updatePinned,{passive:true});
 addEventListener('resize',updatePinned);
@@ -190,3 +190,11 @@ function view(frame) {
 }
 
 viewer.onclose = release;
+
+for(const t of document.querySelectorAll('.say>span')){
+  const full=t.textContent;let n=0;
+  const cut=e=>{for(const k of [...e.childNodes]){if(k.nodeType===1){cut(k);continue}
+    k.replaceWith(...[...k.data].map(ch=>{n++;if(ch===' ')return ch;const c=document.createElement('span');c.className='c';c.style.setProperty('--n',n);c.textContent=ch;return c}))}};
+  cut(t);
+  const show=document.createElement('span'),say=document.createElement('span');show.setAttribute('aria-hidden','true');show.append(...t.childNodes);say.className='vh';say.textContent=full;t.append(show,say);
+}
