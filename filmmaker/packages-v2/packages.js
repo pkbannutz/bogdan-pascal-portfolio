@@ -7,6 +7,7 @@ const panels = all('.package');
 const comparison = one('#comparison');
 const viewer = one('#viewer');
 const stage = one('.stage');
+const compact = matchMedia('(max-width:920px)');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
 const t = (en, ro) => page.lang === 'ro' ? ro : en;
@@ -22,7 +23,7 @@ function updateMenu() {
 }
 
 function updatePick(gallery) {
-  const pick = one('[lang=' + page.lang + '] select',gallery);
+  const pick = one('.picker > span[lang=' + page.lang + '] > select',gallery);
   if (pick) one('.selected',gallery).textContent = pick.selectedOptions[0].textContent;
 }
 function language(lang) {
@@ -42,7 +43,7 @@ function language(lang) {
   all('.frame').forEach(frame => {
     const text = one('.caption [lang=' + lang + ']',frame).textContent;
     const pos = [...frame.parentNode.children].indexOf(frame) + 1;
-    const verb = frame.dataset.video ? t('Play', 'Redă') : t('Enlarge', 'Mărește');
+    const verb = frame.classList.contains('running') ? t('Pause','Pauză') : frame.dataset.video ? t('Play', 'Redă') : t('Enlarge', 'Mărește');
     frame.setAttribute('aria-label', verb + ' · ' + text + ' · ' + pos + (lang === 'en' ? ', ' + one('img', frame).alt : ''));
   });
   all('.gallery').forEach(updatePick);
@@ -138,6 +139,10 @@ for (const gallery of all('.gallery')) {
     function refresh() {
       if (!track.clientWidth) return;
       const left = track.scrollLeft, right = left + track.clientWidth;
+      if (compact.matches) {
+        const index = Math.max(0, Math.min(frames.length - 1, Math.round(left / track.clientWidth)));
+        track.style.setProperty('--active-height', (frames[index].offsetHeight + 1) + 'px');
+      } else track.style.removeProperty('--active-height');
       const visible = frames.filter(f => f.offsetLeft >= left - 2 && f.offsetLeft + f.offsetWidth <= right + 2);
       prev.disabled = left < 2;
       next.disabled = right >= track.scrollWidth - 2;
@@ -155,10 +160,67 @@ for (const gallery of all('.gallery')) {
     prev.onclick = () => step(-1);
     next.onclick = () => step(1);
     track.addEventListener('scroll',refresh,{passive:true});
-    new ResizeObserver(refresh).observe(track);
-    frames.forEach((frame,index) => frame.onclick = () => view(frames,index));
+    const resize = new ResizeObserver(refresh);
+    resize.observe(track);
+    frames.forEach(frame => resize.observe(frame));
+    frames.forEach((frame,index) => {
+      if (!frame.classList.contains('clip')) frame.onclick = () => view(frames,index);
+    });
   }
 }
+
+// Short previews are silent and play only when visible. A tap pauses or resumes.
+const previews = new Map();
+const inView = new Set();
+function syncClips() {
+  previews.forEach((video,frame) => {
+    if (!inView.has(frame) || document.hidden || viewer.open || comparison.open ||
+        frame.dataset.paused === 'yes' || (motion.matches && !frame.dataset.paused)) {
+      video.pause();
+      return;
+    }
+    if (!video.src) video.src = frame.dataset.video || video.dataset.src;
+    video.play().catch(() => {});
+  });
+}
+const observer = new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting && entry.intersectionRatio >= .22) inView.add(entry.target);
+    else inView.delete(entry.target);
+  }
+  syncClips();
+}, {threshold:[0,.22]});
+for (const frame of all('.clip')) {
+  const video = document.createElement('video');
+  video.muted = video.defaultMuted = video.loop = video.playsInline = true;
+  video.preload = 'none';
+  video.setAttribute('aria-hidden','true');
+  video.poster = one('img',frame).src;
+  one('.picture',frame).prepend(video);
+  const state = playing => {
+    frame.classList.toggle('running',playing);
+    one('img',frame).hidden = playing || video.currentTime > 0;
+    frame.setAttribute('aria-label',(playing ? t('Pause','Pauză') : t('Play','Redă')) + ' · ' + one('.caption',frame).innerText + ' · ' + ([...frame.parentNode.children].indexOf(frame) + 1));
+  };
+  video.onplaying = () => state(true);
+  video.onpause = () => state(false);
+  frame.onclick = () => {
+    frame.dataset.paused = video.paused ? 'no' : 'yes';
+    syncClips();
+  };
+  previews.set(frame,video);
+  observer.observe(frame);
+}
+for (const video of all('.sc video')) {
+  video.dataset.src = video.getAttribute('src');
+  video.removeAttribute('src');
+  video.muted = true;
+  previews.set(video,video);
+  observer.observe(video);
+}
+motion.addEventListener('change',syncClips);
+document.addEventListener('visibilitychange',syncClips);
+for (const d of [viewer,comparison]) new MutationObserver(syncClips).observe(d,{attributes:true,attributeFilter:['open']});
 
 // Load a single film on request. Closing the viewer releases its network connection.
 let group = [], position = 0;
@@ -174,13 +236,14 @@ function view(items,index) {
   const frame = group[position];
   const src = t(frame.dataset.video, frame.dataset.videoRo || frame.dataset.video);
   const poster = one('img',frame) || one('.hero img');
-  one('.movieTitle',viewer).textContent = one('.caption',frame)?.innerText || 'Speedo';
+  one('.movieTitle',viewer).textContent = one('.caption',frame)?.innerText || 'Jaz Elite Hotel';
   one('.controls',viewer).hidden = group.length === 1;
   one('.count',viewer).textContent = (position+1) + ' / ' + group.length;
   if (!viewer.open) viewer.showModal();
   if (src) {
     const v = document.createElement('video');
     v.controls = v.playsInline = true;
+    if (frame.classList.contains('clip')) v.loop = v.muted = true;
     v.poster = poster.src;
     v.setAttribute('aria-label',one('.movieTitle',viewer).textContent);
     v.onerror = () => {
