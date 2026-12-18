@@ -7,7 +7,6 @@ const panels = all('.package');
 const comparison = one('#comparison');
 const viewer = one('#viewer');
 const stage = one('.stage');
-const compact = matchMedia('(max-width:920px)');
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 let current = 0;
 const t = (en, ro) => page.lang === 'ro' ? ro : en;
@@ -43,15 +42,13 @@ function language(lang) {
   label('.back', 'Previous package', 'Pachetul anterior');
   label('.forward', 'Next package', 'Pachetul următor');
   label('.close', 'Close', 'Închide');
-  label('.prev', 'Previous item', 'Înapoi');
-  label('.next', 'Next item', 'Înainte');
   label('select', 'Choose an example', 'Alege un exemplu');
   label('#comparison', 'Compare packages', 'Compară pachetele');
   label('#viewer', 'Video player', 'Player video');
-  all('.frame').forEach(frame => {
+  all('button.frame').forEach(frame => {
     const text = one('.caption [lang=' + lang + ']',frame).textContent;
-    const pos = [...frame.parentNode.children].indexOf(frame) + 1;
-    const verb = frame.classList.contains('running') ? t('Pause','Pauză') : frame.dataset.video ? t('Play', 'Redă') : t('Show', 'Arată');
+    const pos = all('button.frame',frame.closest('.example')).indexOf(frame) + 1;
+    const verb = frame.classList.contains('running') ? t('Pause','Pauză') : t('Play', 'Redă');
     frame.setAttribute('aria-label', verb + ' · ' + text + ' · ' + pos + (lang === 'en' ? ', ' + one('img', frame).alt : ''));
   });
   all('.gallery').forEach(updatePick);
@@ -113,8 +110,6 @@ all('a[href="#contact"],a[href="#packages"]').forEach(a => a.onclick = e => {
   target.scrollIntoView();
 });
 
-// Keep touch scrolling native. The count is the range of complete frames on screen.
-let assetIndex = 0;
 for (const gallery of all('.gallery')) {
   const examples = all('.example',gallery);
   const picks = all('select',gallery);
@@ -122,63 +117,9 @@ for (const gallery of all('.gallery')) {
     picks.forEach(el => el.value = pick.value);
     updatePick(gallery);
     examples.forEach((el,i) => el.hidden = i !== Number(pick.value));
-    one('.track',examples[Number(pick.value)]).scrollLeft = 0;
   });
-  for (const example of examples) {
-    const track = one('.track',example);
-    const frames = all('.frame',track);
-    if (one('.wide',track) || frames.length > 5) {
-      const strip = document.createElement('div');
-      strip.className = 'strip';
-      frames.forEach((frame,i) => {
-        const thumb = document.createElement('button');
-        const img = one('img',frame).cloneNode();
-        img.alt = '';
-        thumb.append(img);
-        frame.id = 'asset-' + (++assetIndex);
-        thumb.setAttribute('aria-labelledby',frame.id);
-        if (frame.dataset.video) thumb.append(one('svg',frame).cloneNode(true));
-        thumb.onclick = () => {
-          track.scrollTo({left:frame.offsetLeft,behavior:'instant'});
-          const box = track.getBoundingClientRect();
-          if (box.top < one('.switch').offsetHeight || box.bottom > innerHeight)
-            track.scrollIntoView({block:'center'});
-        };
-        strip.append(thumb);
-      });
-      example.append(strip);
-    }
-    const prev = one('.prev',example), next = one('.next',example);
-    function refresh() {
-      if (!track.clientWidth) return;
-      const left = track.scrollLeft, right = left + track.clientWidth;
-      if (compact.matches) {
-        const index = Math.max(0, Math.min(frames.length - 1, Math.round(left / track.clientWidth)));
-        track.style.setProperty('--active-height', (frames[index].offsetHeight + 1) + 'px');
-      } else track.style.removeProperty('--active-height');
-      const visible = frames.filter(f => f.offsetLeft >= left - 2 && f.offsetLeft + f.offsetWidth <= right + 2);
-      prev.disabled = left < 2;
-      next.disabled = right >= track.scrollWidth - 2;
-      one('.progress', example).style.setProperty('--part', Math.min(100, right * 100 / track.scrollWidth) + '%');
-      if (!visible.length) return;
-      const start = frames.indexOf(visible[0])+1, end = frames.indexOf(visible.at(-1))+1;
-      one('.count', example).textContent = (start === end ? start : start + '…' + end) + ' / ' + frames.length;
-    }
-    function step(dir) {
-      const x = track.scrollLeft;
-      const targets = frames.map(f => f.offsetLeft);
-      const left = dir > 0 ? targets.find(n => n > x + 2) : targets.reverse().find(n => n < x - 2);
-      track.scrollTo({left:left ?? (dir > 0 ? track.scrollWidth : 0),behavior:motion.matches ? 'instant' : 'smooth'});
-    }
-    prev.onclick = () => step(-1);
-    next.onclick = () => step(1);
-    track.addEventListener('scroll',refresh,{passive:true});
-    const resize = new ResizeObserver(refresh);
-    resize.observe(track);
-    frames.forEach(frame => resize.observe(frame));
-    frames.forEach(frame => {
-      if (frame.dataset.video && !frame.classList.contains('clip')) frame.onclick = () => view(frame);
-    });
+  for (const film of all('button.frame:not(.clip)', gallery)) {
+    film.onclick = () => view(film);
   }
 }
 
@@ -213,7 +154,7 @@ for (const frame of all('.clip')) {
   const state = playing => {
     frame.classList.toggle('running',playing);
     one('img',frame).hidden = playing || video.currentTime > 0;
-    frame.setAttribute('aria-label',(playing ? t('Pause','Pauză') : t('Play','Redă')) + ' · ' + one('.caption',frame).innerText + ' · ' + ([...frame.parentNode.children].indexOf(frame) + 1));
+    frame.setAttribute('aria-label',(playing ? t('Pause','Pauză') : t('Play','Redă')) + ' · ' + one('.caption',frame).innerText + ' · ' + (all('button.frame',frame.closest('.example')).indexOf(frame) + 1));
   };
   video.onplaying = () => state(true);
   video.onpause = () => state(false);
