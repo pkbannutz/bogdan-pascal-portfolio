@@ -27,6 +27,10 @@ function updatePick(gallery) {
 }
 function language(lang) {
   page.lang = lang;
+  const message = t("Hi, I'm interested in one of your content packages.", "Bună, îți scriu în legătură cu un pachet de conținut.");
+  for (const link of all('a[href^="https://wa.me/"]')) {
+    link.search = '?text=' + encodeURIComponent(message);
+  }
   document.title = t('Content packages', 'Pachete de conținut') + ' | Bogdan Pascal';
   for (const id of ['en', 'ro']) one('#l-' + id).setAttribute('aria-pressed', id === lang);
   label('.lang', 'Language', 'Limba');
