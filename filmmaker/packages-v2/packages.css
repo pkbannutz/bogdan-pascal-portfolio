@@ -367,5 +367,16 @@ header{height:var(--bar);position:sticky;top:0;z-index:4;background:var(--paper)
 .catalogue .catPause{bottom:6px;right:6px;width:36px;height:36px}
 }
 
-.catalogue .samples + .samples{margin-top:clamp(24px,3vw,48px);padding-top:clamp(24px,3vw,48px);border-top:1px solid var(--line)}
-.catalogue .wood figure:last-of-type{aspect-ratio:3/4;align-self:center}
+.catalogue .samples + .samples{margin-top:20px}
+.catalogue .wood figure:last-of-type{aspect-ratio:3/4}
+.catalogue .wood video{transform:none}
+@media(min-width:801px){
+ .catalogue .samples + .samples{margin-top:clamp(8px,1vw,18px)}
+ .catalogue .wood{grid-template-columns:repeat(5,1fr) .61fr}
+ .catalogue .samples:not(.wood) .quantity{width:70.93%;justify-self:end}
+ .catalogue .quantity{font-size:clamp(13px,1.1vw,18px)}
+}
+@media(min-width:921px) and (min-aspect-ratio:19/10){
+ :root:has(#op7:not([hidden])){--bar:52px}
+ .otabs:has(#ot7[aria-selected=true]) button{padding-block:5px;gap:2px}
+}
