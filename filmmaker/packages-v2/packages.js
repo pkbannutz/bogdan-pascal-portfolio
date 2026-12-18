@@ -49,6 +49,7 @@ function language(lang) {
   });
   all('.previewSound').forEach(button => button.updateLabel());
   all('.gallery').forEach(updatePick);
+  all('.catPause').forEach(button => button.updateLabel?.());
   updateMenu();
 }
 function updatePinned() {
@@ -243,4 +244,26 @@ for(const t of document.querySelectorAll('.say>span')){
     k.replaceWith(...[...k.data].map(ch=>{n++;if(ch===' ')return ch;const c=document.createElement('span');c.className='c';c.style.setProperty('--n',n);c.textContent=ch;return c}))}};
   cut(t);
   const show=document.createElement('span'),say=document.createElement('span');show.setAttribute('aria-hidden','true');show.append(...t.childNodes);say.className='vh';say.textContent=full;t.append(show,say);
+}
+
+for (const button of all('.catPause')) {
+  const frame = button.closest('figure');
+  const video = one('video', frame);
+  button.updateLabel = () => button.setAttribute('aria-label',
+    video.paused ? t('Play video','Redă clipul') : t('Pause video','Pauză'));
+  function update() {
+    button.classList.toggle('stopped', video.paused);
+    button.updateLabel();
+  }
+  video.onplay = video.onpause = update;
+  button.onclick = () => {
+    frame.dataset.paused = video.paused ? 'no' : 'yes';
+    syncClips();
+  };
+  update();
+  previews.set(frame,video);
+  observer.observe(frame);
+}
+if (new URLSearchParams(location.search).get('package') === 'catalogue') {
+  choose(tabs.indexOf(one('#ot7')), false);
 }
