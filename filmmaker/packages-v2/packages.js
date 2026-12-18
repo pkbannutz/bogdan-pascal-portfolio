@@ -39,11 +39,11 @@ function language(lang) {
   label('.next', 'Next item', 'Înainte');
   label('select', 'Choose an example', 'Alege un exemplu');
   label('#comparison', 'Compare packages', 'Compară pachetele');
-  label('#viewer', 'Gallery', 'Galerie');
+  label('#viewer', 'Video player', 'Player video');
   all('.frame').forEach(frame => {
     const text = one('.caption [lang=' + lang + ']',frame).textContent;
     const pos = [...frame.parentNode.children].indexOf(frame) + 1;
-    const verb = frame.classList.contains('running') ? t('Pause','Pauză') : frame.dataset.video ? t('Play', 'Redă') : t('Enlarge', 'Mărește');
+    const verb = frame.classList.contains('running') ? t('Pause','Pauză') : frame.dataset.video ? t('Play', 'Redă') : t('Show', 'Arată');
     frame.setAttribute('aria-label', verb + ' · ' + text + ' · ' + pos + (lang === 'en' ? ', ' + one('img', frame).alt : ''));
   });
   all('.gallery').forEach(updatePick);
@@ -130,7 +130,12 @@ for (const gallery of all('.gallery')) {
         frame.id = 'asset-' + (++assetIndex);
         thumb.setAttribute('aria-labelledby',frame.id);
         if (frame.dataset.video) thumb.append(one('svg',frame).cloneNode(true));
-        thumb.onclick = () => view(frames,i);
+        thumb.onclick = () => {
+          track.scrollTo({left:frame.offsetLeft,behavior:'instant'});
+          const box = track.getBoundingClientRect();
+          if (box.top < one('.switch').offsetHeight || box.bottom > innerHeight)
+            track.scrollIntoView({block:'center'});
+        };
         strip.append(thumb);
       });
       example.append(strip);
@@ -163,8 +168,8 @@ for (const gallery of all('.gallery')) {
     const resize = new ResizeObserver(refresh);
     resize.observe(track);
     frames.forEach(frame => resize.observe(frame));
-    frames.forEach((frame,index) => {
-      if (!frame.classList.contains('clip')) frame.onclick = () => view(frames,index);
+    frames.forEach(frame => {
+      if (frame.dataset.video && !frame.classList.contains('clip')) frame.onclick = () => view(frame);
     });
   }
 }
@@ -223,60 +228,31 @@ document.addEventListener('visibilitychange',syncClips);
 for (const d of [viewer,comparison]) new MutationObserver(syncClips).observe(d,{attributes:true,attributeFilter:['open']});
 
 // Load a single film on request. Closing the viewer releases its network connection.
-let group = [], position = 0;
 const release = () => {
   const v = one('video', stage);
   if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
   stage.replaceChildren();
 };
-function view(items,index) {
-  release();
-  group = items;
-  position = (index + items.length) % items.length;
-  const frame = group[position];
+function view(frame) {
   const src = t(frame.dataset.video, frame.dataset.videoRo || frame.dataset.video);
+  if (!src) return;
+  release();
   const poster = one('img',frame) || one('.hero img');
   one('.movieTitle',viewer).textContent = one('.caption',frame)?.innerText || 'Jaz Elite Hotel';
-  one('.controls',viewer).hidden = group.length === 1;
-  one('.count',viewer).textContent = (position+1) + ' / ' + group.length;
-  if (!viewer.open) viewer.showModal();
-  if (src) {
-    const v = document.createElement('video');
-    v.controls = v.playsInline = true;
-    if (frame.classList.contains('clip')) v.loop = v.muted = true;
-    v.poster = poster.src;
-    v.setAttribute('aria-label',one('.movieTitle',viewer).textContent);
-    v.onerror = () => {
-      if (!v.isConnected) return;
-      const note = document.createElement('p');
-      note.textContent = t('This video could not load. Please try again.', 'Videoul nu s-a încărcat. Încearcă din nou.');
-      stage.replaceChildren(note);
-    };
-    v.src = src;
-    stage.append(v);
-    v.play().catch(() => {});
-  } else {
-    const img = new Image();
-    img.alt = poster.alt;
-    img.src = poster.src;
-    stage.append(img);
-  }
+  viewer.showModal();
+  const v = document.createElement('video');
+  v.controls = v.playsInline = true;
+  v.poster = poster.src;
+  v.setAttribute('aria-label',one('.movieTitle',viewer).textContent);
+  v.onerror = () => {
+    if (!v.isConnected) return;
+    const note = document.createElement('p');
+    note.textContent = t('This video could not load. Please try again.', 'Videoul nu s-a încărcat. Încearcă din nou.');
+    stage.replaceChildren(note);
+  };
+  v.src = src;
+  stage.append(v);
+  v.play().catch(() => {});
 }
-one('.showreel').onclick = e => view([e.currentTarget],0);
-one('.prev',viewer).onclick = () => view(group,position-1);
-one('.next',viewer).onclick = () => view(group,position+1);
-viewer.onkeydown = e => {
-  if (group.length < 2 || e.target.tagName === 'VIDEO') return;
-  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-    e.preventDefault();
-    view(group,position+(e.key === 'ArrowRight' ? 1 : -1));
-  }
-};
+one('.showreel').onclick = e => view(e.currentTarget);
 viewer.onclose = release;
-let touch;
-stage.addEventListener('touchstart',e => { touch = e.touches[0]; },{passive:true});
-stage.addEventListener('touchend',e => {
-  if (!touch || group.length < 2 || e.target.tagName === 'VIDEO') return;
-  const dx = e.changedTouches[0].clientX - touch.clientX;
-  if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - touch.clientY)) view(group,position+(dx<0?1:-1));
-},{passive:true});
