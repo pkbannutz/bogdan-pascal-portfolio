@@ -339,8 +339,8 @@ header{height:var(--bar);position:sticky;top:0;z-index:4;background:var(--paper)
 .catalogue .samples figure:last-of-type{aspect-ratio:9/16}
 .catalogue .quantity{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;font-size:clamp(14px,1.15vw,19px);font-weight:bold;line-height:1.15;text-wrap:balance}
 .catalogue .quantity b{background:var(--lime);font-size:clamp(32px,3vw,58px);letter-spacing:-.055em;padding:0 .15em}
-.catalogue .samples figure:first-child figcaption{background:var(--lime);color:var(--ink)}
-.catalogue .samples figure:nth-child(-n+3) img{object-fit:contain}
+.catalogue .samples figure:first-of-type figcaption{background:var(--lime);color:var(--ink)}
+.catalogue .samples figure:nth-of-type(-n+3) img{object-fit:contain}
 @media(max-width:1000px){
 .catalogue .offer{grid-template-columns:1fr 1.25fr;gap:3vw}
 .catalogue .lead{font-size:19px}
@@ -360,7 +360,7 @@ header{height:var(--bar);position:sticky;top:0;z-index:4;background:var(--paper)
 .catalogue .spec{font-size:clamp(14px,3.8vw,18px)}
 .catalogue .samples{grid-template-columns:1fr 1fr}
 .catalogue .quantity{display:none}
-.catalogue .samples figure:first-child{grid-column:1/-1;width:49%;justify-self:center}
+.catalogue .samples figure:first-of-type{grid-column:1/-1;width:49%;justify-self:center}
 .catalogue .samples figure:last-of-type{aspect-ratio:3/4}
 .catalogue figcaption{top:8px;left:8px;font-size:13px;padding:4px 8px}
 .catalogue .pair figure+figure figcaption{right:8px}
@@ -379,4 +379,9 @@ header{height:var(--bar);position:sticky;top:0;z-index:4;background:var(--paper)
 @media(min-width:921px) and (min-aspect-ratio:19/10){
  :root:has(#op7:not([hidden])){--bar:52px}
  .otabs:has(#ot7[aria-selected=true]) button{padding-block:5px;gap:2px}
+}
+
+.catalogue .category{grid-column:1/-1;text-align:center;font-size:clamp(18px,4.8vw,22px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
+@media(min-width:801px){
+ .catalogue .category{position:absolute;right:calc(100% + 1vw);top:0;height:100%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(14px,1.25vw,21px);display:grid;place-items:center}
 }
