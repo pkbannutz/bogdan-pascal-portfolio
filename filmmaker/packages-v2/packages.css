@@ -159,7 +159,7 @@ dialog::backdrop{background:#000b}
 .close{flex:none}
 .choice{gap:16px;justify-content:space-between;width:100%;padding:14px 6px;border-top:1px solid var(--line)}
 .choice>span{margin-right:auto}
-.choice>b{white-space:nowrap}
+.choice>b{white-space:nowrap;flex:none}
 .choice small{display:block;color:var(--soft);margin-top:3px}
 .choice[aria-current=true]>span>b{background:var(--lime)}
 #viewer{width:100%;max-width:none;height:100dvh;max-height:none;background:#090a09;color:white;margin:auto;overflow:hidden}
