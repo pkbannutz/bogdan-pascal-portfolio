@@ -218,11 +218,12 @@ dialog::backdrop{background:#000b}
  .nxt b{font-size:21px;justify-content:space-between;width:100%}
  .nxt b span{text-wrap:balance}
  .reach li{flex-wrap:wrap;gap:4px 12px}
- #comparison{padding:0 14px 10px}
- .choice{gap:10px;padding:12px 2px;overflow-wrap:anywhere}
- .choice small{font-size:14px}
+ #comparison{padding:0 12px 5px;max-height:calc(100dvh - 24px)}
+ .choice{gap:8px;min-height:44px;padding:clamp(4px,calc(5dvh - 26px),12px) 2px;line-height:1.22;overflow-wrap:anywhere}
+ .choice small{font-size:14px;line-height:1.25;margin-top:2px}
  .choice .icon{display:none}
- .dialogtitle{padding:12px 0}
+ .dialogtitle{padding:5px 0}
+ #comparison .close{width:44px;height:44px}
 }
 @container (max-width:480px){
  .portraits:has(> .frame:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -384,4 +385,13 @@ header{height:var(--bar);position:sticky;top:0;z-index:4;background:var(--paper)
 .catalogue .category{grid-column:1/-1;text-align:center;font-size:clamp(18px,4.8vw,22px);line-height:1.15;letter-spacing:-.03em;text-wrap:balance}
 @media(min-width:801px){
  .catalogue .category{position:absolute;right:calc(100% + 1vw);top:0;height:100%;writing-mode:vertical-rl;transform:rotate(180deg);font-size:clamp(14px,1.25vw,21px);display:grid;place-items:center}
+}
+@media(max-width:374px), (max-width:680px) and (max-height:620px){
+ #comparison{width:96vw;padding-inline:10px}
+ #comparison .choice{display:grid;grid-template-columns:1fr auto;gap:2px 6px;font-size:15px;align-content:center}
+ #comparison .choice>span{display:contents}
+ #comparison .choice>b{grid-area:1/2}
+ #comparison .choice small{grid-column:1/-1;margin:0}
+ #comparison .choice>span>span{grid-column:1/-1;justify-self:start}
+ #comparison .choice[aria-current=true]>span>b{justify-self:start}
 }
