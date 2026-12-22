@@ -395,3 +395,11 @@ header{height:var(--bar);position:sticky;top:0;z-index:4;background:var(--paper)
  #comparison .choice>span>span{grid-column:1/-1;justify-self:start}
  #comparison .choice[aria-current=true]>span>b{justify-self:start}
 }
+
+@media(min-width:681px){
+ .hero .brandVisual{margin-left:-5vw}
+ .hero .brandBadge{width:min(68%,460px);position:relative;left:1.5%}
+ .brandVisual::after{background:linear-gradient(90deg,var(--paper),transparent 40%),linear-gradient(0deg,#00000070,transparent 58%)}
+}
+
+@media(min-width:681px){.brandVisual video{mask-image:linear-gradient(to right,transparent,#000 5%)}}
